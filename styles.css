@@ -914,3 +914,18 @@ h1 .accent{color:#8ec9ff}
   .rot-word:first-child{opacity:1}
   .card.in:hover,.example-card.in:hover,.submit-btn.reveal.in:hover{transform:none}
 }
+
+/* ---------- reveal settle fix: never leave items offset ---------- */
+/* Once revealed, an item sits exactly in its normal place, fully readable. */
+.reveal.in.from-right,.reveal.in.from-left,.reveal.in.from-bottom{
+  opacity:1;transform:none}
+.why,.contact,.lead-form{max-width:100%;box-sizing:border-box}
+.why li,.field{min-width:0;max-width:100%}
+html,body,main{overflow-x:hidden;overflow-x:clip}
+@media (max-width:640px){
+  /* Phone: enter from below only — no sideways offset, no clipping. */
+  .reveal.from-right,.reveal.from-left,.reveal.from-bottom{transform:translateY(22px)}
+  .reveal.in.from-right,.reveal.in.from-left,.reveal.in.from-bottom{transform:none}
+  @keyframes enterRight{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes enterLeft{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}

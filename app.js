@@ -56,8 +56,8 @@
     });
   }
 
-  // Reveal-on-scroll: elements enter as they arrive and leave as they go,
-  // with a light stagger. Text settles still and readable after entering.
+  // Reveal-on-scroll: elements enter once, with a light stagger, then stay
+  // exactly in place, still and readable. They never slide back out.
   var revealEls = document.querySelectorAll(".reveal");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   revealEls.forEach(function (el) {
@@ -69,26 +69,17 @@
     var idx = siblings.indexOf(el);
     el.style.setProperty("--reveal-delay", Math.min(idx, 5) * 70 + "ms");
   });
-  function keepVisible(el) {
-    // Never move the contact form while someone is filling it in.
-    var contact = document.getElementById("contact");
-    if (!contact || !contact.contains(el)) return false;
-    var form = document.getElementById("leadForm");
-    var thanks = document.getElementById("thanksCard");
-    return contact.contains(document.activeElement) ||
-      (form && form.dataset.touched === "1") ||
-      (thanks && !thanks.hidden);
-  }
   if (!reduceMotion && "IntersectionObserver" in window && revealEls.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("in");
-        } else if (!keepVisible(entry.target)) {
-          entry.target.classList.remove("in");
+          io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      // Trigger slightly before the item is on screen, so it has settled
+      // in its normal place by the time it is read or filled in.
+    }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
