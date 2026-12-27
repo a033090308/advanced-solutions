@@ -56,17 +56,39 @@
     });
   }
 
-  // Reveal-on-scroll for sections (entrance animations)
+  // Reveal-on-scroll: elements enter as they arrive and leave as they go,
+  // with a light stagger. Text settles still and readable after entering.
   var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  revealEls.forEach(function (el) {
+    var siblings = el.parentElement
+      ? Array.prototype.filter.call(el.parentElement.children, function (c) {
+          return c.classList && c.classList.contains("reveal");
+        })
+      : [el];
+    var idx = siblings.indexOf(el);
+    el.style.setProperty("--reveal-delay", Math.min(idx, 5) * 70 + "ms");
+  });
+  function keepVisible(el) {
+    // Never move the contact form while someone is filling it in.
+    var contact = document.getElementById("contact");
+    if (!contact || !contact.contains(el)) return false;
+    var form = document.getElementById("leadForm");
+    var thanks = document.getElementById("thanksCard");
+    return contact.contains(document.activeElement) ||
+      (form && form.dataset.touched === "1") ||
+      (thanks && !thanks.hidden);
+  }
+  if (!reduceMotion && "IntersectionObserver" in window && revealEls.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("in");
-          io.unobserve(entry.target);
+        } else if (!keepVisible(entry.target)) {
+          entry.target.classList.remove("in");
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
@@ -79,6 +101,7 @@
     var submitBtn = document.getElementById("submitBtn");
     var thanksCard = document.getElementById("thanksCard");
     var anotherBtn = document.getElementById("anotherBtn");
+    leadForm.addEventListener("input", function () { leadForm.dataset.touched = "1"; });
     function setStatus(text, kind) {
       if (!statusEl) return;
       statusEl.textContent = text;
