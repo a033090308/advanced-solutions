@@ -1239,3 +1239,83 @@ html,body,main{overflow-x:hidden;overflow-x:clip}
   .card,.example-card{padding-inline:14px}
   .card p,.example-card p{max-width:30ch}
 }
+
+/* ---------- v31: buildings slowly built + glowing frame around the logo ---------- */
+/* Buildings rise floor by floor from the ground, hold, then gently reset.
+   Symmetric order: center first, then the inner pair, then the outer pair. */
+.hero-art .build{
+  transform-box:fill-box;transform-origin:50% 100%;
+  animation:buildingRise 14s ease-in-out infinite;
+  will-change:transform,opacity}
+.hero-art .build-5{animation-delay:0s}
+.hero-art .build-2,.hero-art .build-3{animation-delay:.9s}
+.hero-art .build-1,.hero-art .build-4{animation-delay:1.8s}
+@keyframes buildingRise{
+  0%{transform:scaleY(.03);opacity:.25}
+  38%{transform:scaleY(1);opacity:1}
+  84%{transform:scaleY(1);opacity:1}
+  94%,100%{transform:scaleY(.03);opacity:.25}
+}
+/* Windows light up as their building reaches full height. */
+.hero-art .svg-windows rect{animation:windowsLight 14s ease-in-out infinite}
+.hero-art .svg-windows rect:nth-child(1),.hero-art .svg-windows rect:nth-child(2),
+.hero-art .svg-windows rect:nth-child(3),.hero-art .svg-windows rect:nth-child(4),
+.hero-art .svg-windows rect:nth-child(5){animation-delay:.9s}
+.hero-art .svg-windows rect:nth-child(6),.hero-art .svg-windows rect:nth-child(7){animation-delay:1.8s}
+@keyframes windowsLight{
+  0%,30%{opacity:.12}
+  45%,84%{opacity:1}
+  94%,100%{opacity:.12}
+}
+/* A soft line of light climbs with the construction, then fades. */
+.hero-art .build-line{
+  opacity:0;filter:drop-shadow(0 0 6px rgba(0,229,255,.8));
+  animation:buildLineClimb 14s ease-in-out infinite}
+@keyframes buildLineClimb{
+  0%{transform:translateY(0);opacity:0}
+  8%{opacity:.85}
+  38%{transform:translateY(-196px);opacity:.85}
+  48%,100%{transform:translateY(-196px);opacity:0}
+}
+/* Logo: wrapper carries position/size; two lit frames breathe in and out around it. */
+.hero-logo-wrap{
+  position:absolute;inset-inline-start:50%;bottom:10px;transform:translateX(50%);
+  width:clamp(150px,38vw,230px);z-index:2;
+  animation:logoWrapFloat 5s ease-in-out infinite}
+.hero-logo-wrap::before,.hero-logo-wrap::after{
+  content:"";position:absolute;pointer-events:none;border-radius:30px;
+  border:2px solid rgba(0,229,255,.85);
+  box-shadow:0 0 22px rgba(0,176,255,.55),inset 0 0 18px rgba(0,176,255,.25);
+  animation:logoFrameInOut 6s ease-in-out infinite}
+.hero-logo-wrap::before{inset:-12px}
+.hero-logo-wrap::after{inset:-22px;border-color:rgba(127,201,255,.5);animation-delay:3s}
+@keyframes logoFrameInOut{
+  0%,100%{opacity:.15;transform:scale(.94)}
+  50%{opacity:1;transform:scale(1.03)}
+}
+@keyframes logoWrapFloat{
+  0%,100%{transform:translateX(50%) translateY(0) rotate(-.6deg)}
+  50%{transform:translateX(50%) translateY(-9px) rotate(.6deg)}
+}
+.hero-logo-wrap .hero-logo{
+  position:relative;inset:auto;bottom:auto;display:block;
+  width:100%!important;max-width:100%;height:auto;
+  transform:none;animation:none}
+@media (min-width:1024px){.hero-logo-wrap{width:230px}}
+@media (max-width:640px){
+  .hero-logo-wrap{width:min(46vw,190px);bottom:12px}
+  .hero-logo-wrap::before{inset:-9px;border-radius:26px}
+  .hero-logo-wrap::after{inset:-17px;border-radius:32px}
+}
+@media (max-width:400px){.hero-logo-wrap{width:min(48vw,160px)}}
+@media (prefers-reduced-motion:reduce){
+  .hero-art .build,.hero-art .svg-windows rect,.hero-art .build-line,
+  .hero-logo-wrap,.hero-logo-wrap::before,.hero-logo-wrap::after{
+    animation:none!important}
+  .hero-art .build{transform:none!important;opacity:1!important}
+  .hero-art .svg-windows rect{opacity:1!important}
+  .hero-art .build-line{display:none}
+  .hero-logo-wrap{transform:translateX(50%)!important}
+  .hero-logo-wrap::before{opacity:.7;transform:none}
+  .hero-logo-wrap::after{opacity:.4;transform:none}
+}
