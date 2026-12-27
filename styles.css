@@ -389,3 +389,96 @@ h1,.tagline,.card h2,.card p,.why li,.contact p,.credit{overflow-wrap:break-word
 /* small contact button (scrolls to the form) */
 .btn.btn-small{width:auto;min-width:150px;min-height:48px;padding:11px 30px;font-size:1.05rem}
 .contact{scroll-margin-top:14px}
+
+/* ---------- device visuals: phone app + kiosk tablet ---------- */
+.devices{margin-top:30px;padding:30px 20px 26px;border-radius:24px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(0,42,143,.85),rgba(0,13,51,.94));
+  border:1.5px solid rgba(0,229,255,.55);box-shadow:0 14px 38px rgba(0,0,0,.45),inset 0 0 34px rgba(0,119,255,.2)}
+.devices::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--frame-angle,0deg),transparent 0 68%,var(--cyan) 82%,#b3f5ff 88%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:frameTravel 5.5s linear infinite}
+.devices::after{content:"";position:absolute;inset:-40%;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,rgba(0,229,255,.24),transparent 55%);animation:panelGlow 8s ease-in-out infinite alternate}
+.devices>*{position:relative;z-index:1}
+.devices h2{font-size:clamp(1.55rem,6vw,2.2rem);line-height:1.3;
+  background:linear-gradient(100deg,#fff,var(--cyan) 65%,#b3f5ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(0,229,255,.45))}
+.devices-sub{color:var(--soft);margin:8px auto 4px;max-width:560px;overflow-wrap:break-word}
+.device-stage{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:8px 26px;margin-top:14px;max-width:100%}
+.device{margin:0;max-width:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(0,176,255,.45))}
+.device svg{display:block;width:100%;height:auto;max-width:100%}
+.device-phone{width:min(185px,58vw);animation:deviceFloat 5.6s ease-in-out infinite}
+.device-tablet{width:min(330px,88vw);animation:deviceFloat 6.4s ease-in-out 1.2s infinite}
+@keyframes deviceFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
+.device figcaption{margin-top:10px;font-weight:900;color:var(--cyan);font-size:1.08rem;
+  text-shadow:0 0 16px rgba(0,229,255,.75);overflow-wrap:break-word}
+.ui-scan{animation:uiScan 4.2s ease-in-out infinite}
+@keyframes uiScan{0%,100%{transform:translateY(0);opacity:0}18%{opacity:1}55%{transform:translateY(300px);opacity:.9}72%,99%{transform:translateY(300px);opacity:0}}
+.device-tablet .ui-scan{animation-duration:5s}
+.ui-line{stroke-dasharray:170;stroke-dashoffset:170;animation:uiDraw 4.5s ease-in-out infinite}
+@keyframes uiDraw{0%{stroke-dashoffset:170}45%,100%{stroke-dashoffset:0}}
+.ui-dot{animation:uiDot 2.2s ease-in-out infinite;transform-origin:126px 108px}
+@keyframes uiDot{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.55);opacity:1}}
+.services .card:nth-child(4),.services .card:nth-child(5){border-color:rgba(0,229,255,.85);
+  box-shadow:0 16px 42px rgba(0,0,0,.5),0 0 30px rgba(0,176,255,.4),inset 0 0 30px rgba(0,229,255,.16)}
+@media (max-width:640px){
+  .devices{margin-top:22px;padding:24px 14px 22px;border-radius:22px}
+  .device-stage{gap:18px 12px}
+  .device-phone{width:min(168px,56vw)}
+  .device-tablet{width:min(320px,90vw)}
+  .device figcaption{font-size:1.02rem}
+}
+@media (max-width:360px){
+  .devices{padding-inline:10px}
+  .device-phone{width:min(150px,58vw)}
+  .device-tablet{width:92vw;max-width:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  .device-phone,.device-tablet,.ui-scan,.ui-line,.ui-dot,.devices::before,.devices::after{animation:none!important}
+  .ui-scan{opacity:0}.ui-line{stroke-dashoffset:0}
+}
+
+/* ---------- clean balanced visuals + phone overflow fix ---------- */
+.aurora{opacity:.16}
+.scanline{opacity:.07}
+.hero::before{opacity:.4;box-shadow:0 0 40px rgba(0,176,255,.16),inset 0 0 40px rgba(0,176,255,.08)}
+.hero::after{opacity:.35}
+.card::before,.why::before,.contact::before,.footer::before,.devices::before{opacity:.5;animation-duration:9s}
+.card::after,.why::after,.contact::after,.devices::after{opacity:.5}
+.devices{box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.device{filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.device figcaption{text-shadow:none}
+.services .card:nth-child(4),.services .card:nth-child(5){
+  border-color:rgba(0,229,255,.65);
+  box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 0 22px rgba(0,119,255,.14)}
+@keyframes deviceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ui-scan{opacity:.35}
+
+html,body{overflow-x:hidden!important;overflow-x:clip!important}
+.hero{width:100%;max-width:980px;overflow:hidden;text-align:center}
+.hero h1,.hero .tagline{max-width:100%;margin-inline:auto;text-align:center;overflow-wrap:break-word}
+.hero .tagline{max-width:36ch}
+.word-rotator{width:100%;max-width:100%;overflow:hidden}
+.rot-word{width:100%;max-width:100%;padding-inline:10px;text-align:center;white-space:normal;overflow-wrap:break-word}
+.cta-row{width:100%;max-width:100%;display:flex;justify-content:center;align-items:center}
+.btn.btn-small{width:auto!important;max-width:190px;min-width:132px;flex:0 1 auto;margin-inline:auto}
+.marquee{width:100%!important;max-width:100%}
+
+@media (max-width:640px){
+  .hero{padding-inline:16px}
+  .hero h1{font-size:clamp(2rem,10.2vw,2.9rem);line-height:1.15;letter-spacing:0}
+  .hero .tagline{font-size:clamp(.98rem,4.5vw,1.18rem);line-height:1.5;padding-inline:6px}
+  .word-rotator{font-size:clamp(1.35rem,7vw,1.9rem)}
+  .reveal.from-right,.reveal.from-left{transform:translateY(36px)}
+  @keyframes enterRight{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes enterLeft{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .btn.btn-small{min-height:46px;padding:10px 26px;font-size:1.02rem}
+}
+@media (max-width:360px){
+  .hero{padding-inline:14px}
+  .hero h1{font-size:1.95rem}
+  .hero .tagline{font-size:.97rem}
+  .word-rotator{font-size:1.32rem}
+}
