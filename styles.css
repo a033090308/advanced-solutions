@@ -111,14 +111,15 @@ h1 .accent{color:var(--cyan)}
   font-size:clamp(1.5rem,6.5vw,2.3rem);font-weight:800;color:var(--cyan);
   text-shadow:0 0 20px rgba(0,229,255,.8)}
 .rot-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  opacity:0;animation:wordCycle 9s ease-in-out infinite}
+  opacity:0;animation:wordCycle 12s ease-in-out infinite}
 .rot-word:nth-child(2){animation-delay:3s}
 .rot-word:nth-child(3){animation-delay:6s}
+.rot-word:nth-child(4){animation-delay:9s}
 @keyframes wordCycle{
   0%{opacity:0;transform:translateY(42px) scale(.9)}
-  7%{opacity:1;transform:translateY(0) scale(1)}
-  26%{opacity:1;transform:translateY(0) scale(1)}
-  33%,100%{opacity:0;transform:translateY(-42px) scale(.9)}
+  5%{opacity:1;transform:translateY(0) scale(1)}
+  20%{opacity:1;transform:translateY(0) scale(1)}
+  25%,100%{opacity:0;transform:translateY(-42px) scale(.9)}
 }
 
 /* ---------- buttons ---------- */
@@ -162,6 +163,7 @@ main{max-width:980px;margin:0 auto;padding:26px 18px 10px}
 .card.in{animation:cardFloat 6s ease-in-out infinite}
 .card:nth-child(2).in{animation-delay:1.4s}
 .card:nth-child(3).in{animation-delay:2.8s}
+.card:nth-child(4).in{animation-delay:4.2s}
 @keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .card:hover{border-color:var(--cyan);box-shadow:0 18px 46px rgba(0,0,0,.5),0 0 34px rgba(0,229,255,.55)}
 .card-icon{font-size:2.7rem;filter:drop-shadow(0 0 14px rgba(0,229,255,.8));
@@ -302,3 +304,87 @@ main{position:relative}
   .card::before,.why::before,.contact::before,.footer::before,
   .card::after,.why::after,.contact::after,h1,.credit{animation:none!important}
 }
+
+/* ---------- mobile / phone fit (320–430px) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip}
+body{min-height:100dvh;-webkit-tap-highlight-color:transparent}
+.hero,main,.footer,.marquee{max-width:100%}
+.hero{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+main{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.footer{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));
+  padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+h1,.tagline,.card h2,.card p,.why li,.contact p,.credit{overflow-wrap:break-word}
+.direct-mail a,.footer-mail a{overflow-wrap:anywhere;word-break:break-word}
+.form-frame{width:100%;max-width:100%}
+.form-frame iframe{width:100%;max-width:100%;min-width:0}
+.btn{min-height:56px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.footer-logo{width:min(170px,56vw);aspect-ratio:1;object-fit:cover}
+.hero-logo{aspect-ratio:1;object-fit:cover}
+.marquee{width:100vw;max-width:100%}
+
+@media (max-width:640px){
+  .hero{padding-top:env(safe-area-inset-top);padding-bottom:28px}
+  .hero-art{margin-inline:-16px;margin-bottom:6px;border-radius:0 0 26px 26px}
+  .hero-art svg{height:clamp(210px,58vw,300px)}
+  .hero-logo{width:min(46vw,190px);bottom:12px;border-radius:22px}
+  h1{font-size:clamp(2.15rem,11.5vw,3.2rem);line-height:1.12;margin-top:18px}
+  .tagline{font-size:clamp(1rem,4.8vw,1.25rem);line-height:1.45;padding-inline:4px}
+  .word-rotator{height:2.35em;margin-top:12px;font-size:clamp(1.45rem,7.5vw,2rem)}
+  .rot-word{padding-inline:8px;text-align:center}
+  .cta-row{width:100%;margin-top:14px}
+  .btn{width:min(100%,340px);max-width:100%;padding:16px 24px;font-size:1.15rem}
+  .marquee{padding-block:9px}
+  .marquee-track{font-size:1.05rem}
+  main{padding-top:22px;padding-bottom:6px}
+  .services{grid-template-columns:minmax(0,1fr);gap:16px}
+  .card{padding:24px 18px;min-width:0}
+  .card-icon{width:76px;height:76px;font-size:2.4rem}
+  .card h2{font-size:1.5rem}
+  .card p{font-size:1.02rem}
+  .why,.contact{margin-top:22px;padding:24px 16px;min-width:0}
+  .why h2,.contact h2{font-size:clamp(1.55rem,7vw,2rem);line-height:1.25}
+  .why ul{font-size:1.05rem}
+  .why li{padding:8px 2px}
+  .contact{padding-inline:12px}
+  .contact>p{padding-inline:6px}
+  .form-frame{border-radius:16px}
+  .form-frame iframe{height:min(820px,190vw);min-height:680px}
+  .direct-mail{font-size:1rem;padding-inline:4px}
+  .footer{margin-top:30px;padding-top:30px}
+  .credit{font-size:clamp(1.05rem,5.4vw,1.35rem);line-height:1.45;padding-inline:4px}
+  /* gentler side entrances so nothing pushes past the phone edge */
+  .reveal.from-right{transform:translateX(36px)}
+  .reveal.from-left{transform:translateX(-36px)}
+  .reveal.from-bottom{transform:translateY(44px)}
+  @keyframes enterRight{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+  @keyframes enterLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+  .orb1{width:190px;height:190px}
+  .orb2{width:140px;height:140px}
+  .beam{width:70vw}
+}
+
+@media (max-width:360px){
+  .hero,main{padding-inline:14px}
+  .hero-art{margin-inline:-14px}
+  .hero-art svg{height:205px}
+  .hero-logo{width:min(48vw,160px)}
+  h1{font-size:2.05rem}
+  .tagline{font-size:1rem}
+  .word-rotator{font-size:1.4rem}
+  .btn{font-size:1.08rem;padding-inline:18px}
+  .card{padding:22px 15px}
+  .why,.contact{padding-block:22px}
+  .contact{padding-inline:10px}
+  .form-frame iframe{min-height:720px}
+  .direct-mail,.footer-mail{font-size:.95rem}
+  .footer-logo{width:min(150px,54vw)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal.from-right,.reveal.from-left,.reveal.from-bottom{transform:none}
+}
+
+/* small contact button (scrolls to the form) */
+.btn.btn-small{width:auto;min-width:150px;min-height:48px;padding:11px 30px;font-size:1.05rem}
+.contact{scroll-margin-top:14px}
