@@ -165,6 +165,7 @@ main{max-width:980px;margin:0 auto;padding:26px 18px 10px}
 .card:nth-child(3).in{animation-delay:2.8s}
 .card:nth-child(4).in{animation-delay:4.2s}
 .card:nth-child(5).in{animation-delay:5.6s}
+.card:nth-child(6).in{animation-delay:7s}
 @keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .card:hover{border-color:var(--cyan);box-shadow:0 18px 46px rgba(0,0,0,.5),0 0 34px rgba(0,229,255,.55)}
 .card-icon{font-size:2.7rem;filter:drop-shadow(0 0 14px rgba(0,229,255,.8));
