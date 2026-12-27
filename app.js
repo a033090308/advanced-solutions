@@ -77,6 +77,8 @@
   if (leadForm) {
     var statusEl = document.getElementById("formStatus");
     var submitBtn = document.getElementById("submitBtn");
+    var thanksCard = document.getElementById("thanksCard");
+    var anotherBtn = document.getElementById("anotherBtn");
     function setStatus(text, kind) {
       if (!statusEl) return;
       statusEl.textContent = text;
@@ -117,7 +119,12 @@
         return res.json().catch(function () { return {}; });
       }).then(function () {
         leadForm.reset();
-        setStatus("הפנייה נשלחה. תודה, נחזור אליכם בהקדם.", "success");
+        statusEl.hidden = true;
+        leadForm.hidden = true;
+        if (thanksCard) {
+          thanksCard.hidden = false;
+          thanksCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
       }).catch(function () {
         setStatus("השליחה לא הצליחה. אפשר לנסות שוב, או לכתוב לנו ל-a033090308@gmail.com.", "error");
       }).finally(function () {
@@ -125,5 +132,13 @@
         submitBtn.textContent = "שליחת פנייה";
       });
     });
+    if (anotherBtn) {
+      anotherBtn.addEventListener("click", function () {
+        if (thanksCard) thanksCard.hidden = true;
+        leadForm.hidden = false;
+        statusEl.hidden = true;
+        document.getElementById("f-name").focus();
+      });
+    }
   }
 })();
