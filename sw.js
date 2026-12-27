@@ -1,5 +1,5 @@
 /* פתרונות מתקדמים — service worker */
-const CACHE = "advanced-solutions-v40";
+const CACHE = "advanced-solutions-v41";
 const ASSETS = [
   "./",
   "./index.html",

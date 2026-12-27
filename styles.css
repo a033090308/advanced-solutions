@@ -1875,3 +1875,20 @@ html.a11y-no-motion .hero-art .scene-caption{animation:none!important;
 html.a11y-no-motion .hero-art .scene-caption::before,
 html.a11y-no-motion .hero-art .scene-caption::after{animation:none!important;
   opacity:1!important;transform:none!important}
+
+/* ---------- v41: סוכן AI לעסק, symmetric grids ---------- */
+/* 9 service cards = three symmetric rows of three on desktop. */
+@media (min-width:901px){
+  .services{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+/* 13 example cards: centered flex rows so the last row stays symmetric. */
+@media (min-width:641px){
+  .examples-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch}
+  .examples-grid .example-card{height:auto;flex:0 1 calc(50% - 8px)}
+}
+@media (min-width:901px){
+  .examples-grid .example-card{flex-basis:calc(33.333% - 12px)}
+}
+@media (min-width:1280px){
+  .examples-grid .example-card{flex-basis:calc(25% - 12px)}
+}
