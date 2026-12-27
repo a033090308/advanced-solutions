@@ -77,20 +77,19 @@
     contactForm.addEventListener("input", lockContact);
   }
   function assignSymmetry() {
-    var groups = {};
+    // Group by parent element directly (Map), cache each parent rect:
+    // avoids a full-document scan and repeated layout reads per element.
+    var groups = new Map();
     revealEls.forEach(function (el) {
-      var key = el.parentElement ? revealEls.indexOf(el.parentElement) : -1;
-      var parent = el.parentElement;
-      var id = parent ? (parent.className || parent.tagName) + "|" +
-        Array.prototype.indexOf.call(document.querySelectorAll("*"), parent) : "none";
-      (groups[id] = groups[id] || []).push(el);
+      var parent = el.parentElement || document.body;
+      if (!groups.has(parent)) groups.set(parent, []);
+      groups.get(parent).push(el);
     });
-    Object.keys(groups).forEach(function (id) {
-      groups[id].forEach(function (el, i) {
-        var parent = el.parentElement;
+    groups.forEach(function (els, parent) {
+      var pr = parent.getBoundingClientRect();
+      els.forEach(function (el, i) {
         var dir = "from-bottom";
         if (parent) {
-          var pr = parent.getBoundingClientRect();
           var r = el.getBoundingClientRect();
           if (pr.width > 0 && r.width > pr.width * 0.72) {
             // Full-width rows alternate in mirrored pairs.
@@ -134,6 +133,22 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
+
+  // Performance: pause CSS animations in sections that are off-screen
+  // and pause everything while the tab is hidden, so the many gentle
+  // animations only cost CPU/GPU when actually visible.
+  if ("IntersectionObserver" in window) {
+    var animSections = document.querySelectorAll(".hero,main>section,.footer");
+    var animIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle("anim-paused", !entry.isIntersecting);
+      });
+    }, { threshold: 0, rootMargin: "120px 0px 120px 0px" });
+    animSections.forEach(function (s) { animIO.observe(s); });
+  }
+  document.addEventListener("visibilitychange", function () {
+    document.body.classList.toggle("tab-hidden", document.hidden);
+  });
 
   // Lead form: sends straight to the business email, no mail app opens.
   var leadForm = document.getElementById("leadForm");

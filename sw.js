@@ -1,19 +1,15 @@
-/* פתרונות מתקדמים — service worker */
-const CACHE = "advanced-solutions-v42";
+/* פתרונות מתקדמים — service worker (v43, performance) */
+const CACHE = "advanced-solutions-v43";
+// Precache only what the first paint needs. Icons / light logo are
+// cached on demand instead of downloading ~400KB up front.
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=43",
+  "./app.js?v=43",
   "./manifest.webmanifest",
   "./logo-dark.jpg",
-  "./logo-light.jpg",
-  "./favicon.ico",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-192.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./favicon.ico"
 ];
 
 self.addEventListener("install", (event) => {
@@ -34,28 +30,29 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  // Only handle same-origin; Google Form etc. go straight to network.
+  // Only handle same-origin; form endpoint etc. go straight to network.
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
     // Network first for pages, fall back to cached index offline.
     event.respondWith(
-      fetch(request).catch(() => caches.match("./index.html"))
+      fetch(request).catch(() => caches.match("./index.html", { ignoreSearch: true }))
     );
     return;
   }
 
-  // Cache first for static assets, refresh in background.
+  // Cache first for static assets. Versioned CSS/JS and images are
+  // immutable per release, so no background revalidation download.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request).then((response) => {
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
         if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy));
         }
         return response;
-      }).catch(() => cached);
-      return cached || network;
+      });
     })
   );
 });
