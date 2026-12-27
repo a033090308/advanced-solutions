@@ -605,7 +605,7 @@ h1 .accent{color:#8ec9ff}
 .card.in,.card-icon,.device-phone,.device-tablet,.footer-logo{animation:none}
 .card:hover{border-color:rgba(255,255,255,.28);box-shadow:none}
 .card-icon{width:58px;height:58px;background:rgba(37,99,235,.16);border:1px solid rgba(142,201,255,.35);color:#8ec9ff}
-.card-icon svg{width:30px;height:30px;display:block}
+.card-icon svg{width:30px;height:30px;max-width:30px;max-height:30px;display:block}
 .card h2,.devices h2,.why h2{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;filter:none}
 .section-head h2{color:#fff}
 .device{filter:none}
@@ -684,7 +684,7 @@ h1 .accent{color:#8ec9ff}
 .thanks-card[hidden],.lead-form[hidden]{display:none}
 .thanks-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin-bottom:16px;
   color:#7dd3a8;background:rgba(22,101,52,.22);border:1px solid rgba(74,222,128,.4);border-radius:50%}
-.thanks-icon svg{width:34px;height:34px}
+.thanks-icon svg{width:34px;height:34px;max-width:34px;max-height:34px}
 .thanks-card h3{color:#fff;font-size:1.65rem;line-height:1.3;margin:0 0 10px}
 .thanks-card p{color:#d7e6f5;font-size:1.05rem;line-height:1.65;margin:0 auto;max-width:42ch}
 .thanks-card .thanks-note{color:#a9c2dc;font-size:.97rem;margin-top:8px}
@@ -713,7 +713,7 @@ h1 .accent{color:#8ec9ff}
 .contact-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0 auto 26px;
   color:#cfe2f6;font-size:.95rem;font-weight:600}
 .contact-trust span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.contact-trust svg{width:16px;height:16px;color:#5ea8f7;flex:0 0 auto}
+.contact-trust svg{width:16px;height:16px;max-width:16px;max-height:16px;color:#5ea8f7;flex:0 0 auto}
 .lead-form{max-width:640px;gap:20px 16px;padding:30px 28px 26px;border-radius:18px;
   background:linear-gradient(180deg,rgba(13,38,72,.72),rgba(8,26,52,.78));
   border:1px solid rgba(142,201,255,.26);
@@ -721,7 +721,7 @@ h1 .accent{color:#8ec9ff}
 .field{gap:9px}
 .field label{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:700;color:#e3eefb;
   transition:color .18s ease}
-.field label svg{width:18px;height:18px;color:#7fb6f2;flex:0 0 auto;transition:color .18s ease}
+.field label svg{width:18px;height:18px;max-width:18px;max-height:18px;color:#7fb6f2;flex:0 0 auto;transition:color .18s ease}
 .field:focus-within label{color:#fff}
 .field:focus-within label svg{color:#5ea8f7}
 .field input,.field select,.field textarea{min-height:56px;padding:14px 16px;border-radius:13px;
@@ -737,7 +737,7 @@ h1 .accent{color:#8ec9ff}
   background:linear-gradient(180deg,#3b82f6,#2563eb 55%,#1d4ed8);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(37,99,235,.42);
   transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}
-.submit-btn svg{width:20px;height:20px;flex:0 0 auto;transition:transform .18s ease}
+.submit-btn svg{width:20px;height:20px;max-width:20px;max-height:20px;flex:0 0 auto;transition:transform .18s ease}
 .submit-btn:hover{background:linear-gradient(180deg,#4a8df7,#2f6fe4 55%,#2158d6);filter:brightness(1.04);
   transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 36px rgba(37,99,235,.48)}
 .submit-btn:hover svg{transform:translateX(-3px)}
@@ -775,17 +775,18 @@ h1 .accent{color:#8ec9ff}
   background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:16px;
   transition:border-color .18s ease,background .18s ease}
 .example-card:hover{border-color:rgba(142,201,255,.4);background:rgba(255,255,255,.065)}
-.example-icon{display:inline-grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:14px;
+.example-icon{display:inline-grid;place-items:center;flex:0 0 48px;width:48px;height:48px;max-width:48px;max-height:48px;overflow:hidden;border-radius:14px;
   background:rgba(37,99,235,.16);border:1px solid rgba(142,201,255,.35);color:#8ec9ff}
-.example-icon svg{width:25px;height:25px;display:block}
+.example-icon svg{width:24px;height:24px;max-width:24px;max-height:24px;flex:0 0 24px;display:block}
+.example-card>div{min-width:0}
 .example-card h3{color:#fff;font-size:1.08rem;line-height:1.35;margin:2px 0 5px}
 .example-card p{color:#b9cde4;font-size:.96rem;line-height:1.6;margin:0}
 @media (max-width:640px){
   .examples{margin-top:28px}
   .examples-grid{grid-template-columns:minmax(0,1fr);gap:11px}
   .example-card{padding:15px 14px;gap:12px;border-radius:14px}
-  .example-icon{width:44px;height:44px;border-radius:12px}
-  .example-icon svg{width:23px;height:23px}
+  .example-icon{flex-basis:44px;width:44px;height:44px;max-width:44px;max-height:44px;border-radius:12px}
+  .example-icon svg{width:22px;height:22px;max-width:22px;max-height:22px;flex-basis:22px}
   .example-card h3{font-size:1.02rem}
   .example-card p{font-size:.94rem}
 }

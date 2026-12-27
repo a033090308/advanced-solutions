@@ -27,7 +27,7 @@
   }
 
   if (isStandalone && installBtn) {
-    installBtn.textContent = "האפליקציה כבר מותקנת ✓";
+    installBtn.textContent = "האפליקציה כבר מותקנת";
     installBtn.disabled = true;
   }
 
@@ -39,7 +39,7 @@
   window.addEventListener("appinstalled", function () {
     deferredPrompt = null;
     if (installBtn) {
-      installBtn.textContent = "האפליקציה הותקנה ✓";
+      installBtn.textContent = "האפליקציה הותקנה";
       installBtn.disabled = true;
     }
     if (installHelp) installHelp.hidden = true;
