@@ -58,7 +58,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.rot-word:first-child{opacity:1}</style></noscript>
 </head>
 <body id="top">
@@ -205,6 +205,132 @@
       <line class="build-line" x1="0" y1="332" x2="800" y2="332" stroke="url(#glow)" stroke-width="3" stroke-linecap="round"/>
       <path d="M0 318 Q200 288 400 312 T800 306 V340 H0 Z" fill="#000d33" opacity=".9"/>
       <path d="M0 318 Q200 288 400 312 T800 306" fill="none" stroke="url(#glow)" stroke-width="2.5"/>
+
+      <!-- v37: a truly futuristic world — robots, drones, flying cars and more -->
+      <g class="future-lanes" fill="none" stroke="url(#glow)" stroke-linecap="round">
+        <path class="light-lane" d="M24 228 C138 194 244 206 350 174"/>
+        <path class="light-lane" d="M776 228 C662 194 556 206 450 174"/>
+        <path class="light-lane lane-low" d="M42 262 C150 240 252 248 344 226"/>
+        <path class="light-lane lane-low" d="M758 262 C650 240 548 248 456 226"/>
+      </g>
+
+      <g class="holograms" fill="rgba(0,176,255,.12)" stroke="#54c8ff" stroke-width="1.4">
+        <g class="hologram hologram-left">
+          <rect x="-30" y="-20" width="60" height="40" rx="8"/>
+          <circle cx="-14" cy="-4" r="8" fill="none"/>
+          <path d="M2 -11 H20 M2 -2 H16 M2 7 H20" fill="none" stroke-linecap="round"/>
+          <path d="M-18 20 L0 34 L18 20" fill="none" opacity=".65"/>
+        </g>
+        <g class="hologram hologram-right">
+          <rect x="-30" y="-20" width="60" height="40" rx="8"/>
+          <circle cx="14" cy="-4" r="8" fill="none"/>
+          <path d="M-20 -11 H-2 M-16 -2 H-2 M-20 7 H-2" fill="none" stroke-linecap="round"/>
+          <path d="M-18 20 L0 34 L18 20" fill="none" opacity=".65"/>
+        </g>
+      </g>
+
+      <g class="future-stations">
+        <g class="station station-left">
+          <ellipse cx="0" cy="18" rx="42" ry="9" fill="rgba(0,71,199,.75)" stroke="#54c8ff" stroke-width="1.5"/>
+          <path d="M-24 16 L-14 -8 H14 L24 16" fill="rgba(0,26,94,.9)" stroke="#54c8ff" stroke-width="1.5"/>
+          <rect x="-11" y="-24" width="22" height="17" rx="6" fill="rgba(0,176,255,.28)" stroke="#7fe7ff" stroke-width="1.4"/>
+          <circle class="station-beacon" cx="0" cy="-31" r="3.5" fill="#b3f5ff"/>
+          <ellipse class="station-ring" cx="0" cy="27" rx="34" ry="6" fill="none" stroke="#00e5ff" stroke-width="1.4"/>
+        </g>
+        <g class="station station-right">
+          <ellipse cx="0" cy="18" rx="42" ry="9" fill="rgba(0,71,199,.75)" stroke="#54c8ff" stroke-width="1.5"/>
+          <path d="M-24 16 L-14 -8 H14 L24 16" fill="rgba(0,26,94,.9)" stroke="#54c8ff" stroke-width="1.5"/>
+          <rect x="-11" y="-24" width="22" height="17" rx="6" fill="rgba(0,176,255,.28)" stroke="#7fe7ff" stroke-width="1.4"/>
+          <circle class="station-beacon" cx="0" cy="-31" r="3.5" fill="#b3f5ff"/>
+          <ellipse class="station-ring" cx="0" cy="27" rx="34" ry="6" fill="none" stroke="#00e5ff" stroke-width="1.4"/>
+        </g>
+      </g>
+
+      <g class="future-drones">
+        <g class="drone drone-left">
+          <path d="M-8 8 L0 34 L8 8" fill="rgba(127,231,255,.16)"/>
+          <path d="M-15 -2 L-27 -11 M15 -2 L27 -11" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse class="rotor" cx="-30" cy="-13" rx="13" ry="3" fill="none" stroke="#b3f5ff" stroke-width="2"/>
+          <ellipse class="rotor" cx="30" cy="-13" rx="13" ry="3" fill="none" stroke="#b3f5ff" stroke-width="2"/>
+          <rect x="-18" y="-8" width="36" height="17" rx="8" fill="#002a8f" stroke="#54c8ff" stroke-width="1.6"/>
+          <circle class="drone-eye" cx="0" cy="0" r="4.5" fill="#b3f5ff"/>
+          <path d="M-11 9 L-15 17 M11 9 L15 17" stroke="#7fe7ff" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="drone drone-right">
+          <path d="M-8 8 L0 34 L8 8" fill="rgba(127,231,255,.16)"/>
+          <path d="M-15 -2 L-27 -11 M15 -2 L27 -11" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse class="rotor" cx="-30" cy="-13" rx="13" ry="3" fill="none" stroke="#b3f5ff" stroke-width="2"/>
+          <ellipse class="rotor" cx="30" cy="-13" rx="13" ry="3" fill="none" stroke="#b3f5ff" stroke-width="2"/>
+          <rect x="-18" y="-8" width="36" height="17" rx="8" fill="#002a8f" stroke="#54c8ff" stroke-width="1.6"/>
+          <circle class="drone-eye" cx="0" cy="0" r="4.5" fill="#b3f5ff"/>
+          <path d="M-11 9 L-15 17 M11 9 L15 17" stroke="#7fe7ff" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <g class="flying-cars">
+        <g class="flying-car car-left">
+          <path class="car-trail" d="M-72 4 H-38 M-62 12 H-34" stroke="#54c8ff" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="0" cy="17" rx="38" ry="6" fill="rgba(0,229,255,.28)"/>
+          <path d="M-38 10 Q-34 -4 -14 -7 L-4 -17 Q18 -20 30 -8 Q42 -4 40 8 Q38 14 28 14 H-28 Q-38 14 -38 10 Z" fill="#003a9e" stroke="#7fe7ff" stroke-width="1.7"/>
+          <path d="M-8 -8 L0 -16 Q15 -17 24 -8 Z" fill="rgba(179,245,255,.8)"/>
+          <circle cx="34" cy="5" r="3.2" fill="#eaf7ff"/>
+          <path d="M-30 14 L-24 20 M26 14 L32 20" stroke="#54c8ff" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g class="flying-car car-right">
+          <g transform="scale(-1 1)">
+            <path class="car-trail" d="M-72 4 H-38 M-62 12 H-34" stroke="#54c8ff" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="0" cy="17" rx="38" ry="6" fill="rgba(0,229,255,.28)"/>
+            <path d="M-38 10 Q-34 -4 -14 -7 L-4 -17 Q18 -20 30 -8 Q42 -4 40 8 Q38 14 28 14 H-28 Q-38 14 -38 10 Z" fill="#003a9e" stroke="#7fe7ff" stroke-width="1.7"/>
+            <path d="M-8 -8 L0 -16 Q15 -17 24 -8 Z" fill="rgba(179,245,255,.8)"/>
+            <circle cx="34" cy="5" r="3.2" fill="#eaf7ff"/>
+            <path d="M-30 14 L-24 20 M26 14 L32 20" stroke="#54c8ff" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <g class="future-robots">
+        <g class="robot robot-left">
+          <ellipse cx="0" cy="42" rx="27" ry="6" fill="rgba(0,229,255,.3)"/>
+          <path d="M0 -43 V-54" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="robot-antenna" cx="0" cy="-58" r="4" fill="#b3f5ff"/>
+          <rect x="-19" y="-44" width="38" height="30" rx="11" fill="#002a8f" stroke="#7fe7ff" stroke-width="1.7"/>
+          <circle class="robot-eye" cx="-8" cy="-30" r="3.4" fill="#b3f5ff"/>
+          <circle class="robot-eye" cx="8" cy="-30" r="3.4" fill="#b3f5ff"/>
+          <path d="M-7 -20 Q0 -16 7 -20" fill="none" stroke="#7fe7ff" stroke-width="2" stroke-linecap="round"/>
+          <path class="robot-arm arm-out" d="M-18 -4 Q-34 -12 -36 -27" fill="none" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M18 -4 Q31 4 29 18" fill="none" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-15 -10 H15 L19 25 Q0 33 -19 25 Z" fill="#003a9e" stroke="#54c8ff" stroke-width="1.6"/>
+          <circle class="robot-core" cx="0" cy="7" r="6" fill="#7fe7ff"/>
+          <path d="M-10 27 L-13 39 M10 27 L13 39" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g class="robot robot-right">
+          <ellipse cx="0" cy="42" rx="27" ry="6" fill="rgba(0,229,255,.3)"/>
+          <path d="M0 -43 V-54" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"/>
+          <circle class="robot-antenna" cx="0" cy="-58" r="4" fill="#b3f5ff"/>
+          <rect x="-19" y="-44" width="38" height="30" rx="11" fill="#002a8f" stroke="#7fe7ff" stroke-width="1.7"/>
+          <circle class="robot-eye" cx="-8" cy="-30" r="3.4" fill="#b3f5ff"/>
+          <circle class="robot-eye" cx="8" cy="-30" r="3.4" fill="#b3f5ff"/>
+          <path d="M-7 -20 Q0 -16 7 -20" fill="none" stroke="#7fe7ff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M-18 -4 Q-31 4 -29 18" fill="none" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+          <path class="robot-arm arm-out" d="M18 -4 Q34 -12 36 -27" fill="none" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-15 -10 H15 L19 25 Q0 33 -19 25 Z" fill="#003a9e" stroke="#54c8ff" stroke-width="1.6"/>
+          <circle class="robot-core" cx="0" cy="7" r="6" fill="#7fe7ff"/>
+          <path d="M-10 27 L-13 39 M10 27 L13 39" stroke="#54c8ff" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <g class="future-pods" fill="rgba(0,176,255,.2)" stroke="#7fe7ff" stroke-width="1.4">
+        <g class="pod pod-left">
+          <ellipse cx="0" cy="0" rx="17" ry="11"/>
+          <circle cx="0" cy="0" r="4" fill="#b3f5ff" stroke="none"/>
+          <path d="M-17 0 H-30 M17 0 H30" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="pod pod-right">
+          <ellipse cx="0" cy="0" rx="17" ry="11"/>
+          <circle cx="0" cy="0" r="4" fill="#b3f5ff" stroke="none"/>
+          <path d="M-17 0 H-30 M17 0 H30" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
     </svg>
     <a class="hero-logo-wrap hero-logo-link" href="#contact" aria-label="מעבר לטופס יצירת קשר"><img class="hero-logo" src="logo-dark.jpg" alt="" width="1024" height="1024"></a>
   </div>
@@ -496,6 +622,6 @@
   </section>
 </div>
 
-<script src="app.js?v=36" defer></script>
+<script src="app.js?v=37" defer></script>
 </body>
 </html>

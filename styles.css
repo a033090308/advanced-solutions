@@ -1539,3 +1539,194 @@ html.a11y-no-motion .reveal{opacity:1!important;transform:none!important}
   .hero-art .tower{transform:none!important;opacity:1!important}
   .hero-art .future-grid{opacity:.3}
 }
+
+/* ---------- v37: robots, drones, flying cars and a futuristic world ---------- */
+/* Light lanes carry the traffic through the future city, mirrored on both sides. */
+.hero-art .light-lane{
+  opacity:.38;stroke-width:2;stroke-dasharray:3 10;
+  animation:laneFlow 5.5s linear infinite}
+.hero-art .lane-low{opacity:.25;animation-duration:7s}
+@keyframes laneFlow{to{stroke-dashoffset:-104}}
+
+/* Hologram panels fade in slowly and hover beside the towers. */
+.hero-art .hologram{opacity:0;will-change:transform,opacity}
+.hero-art .hologram-left{animation:hologramLeft 18s ease-in-out infinite}
+.hero-art .hologram-right{animation:hologramRight 18s ease-in-out infinite}
+@keyframes hologramLeft{
+  0%{transform:translate(82px,164px);opacity:0}
+  18%,78%{opacity:.82}
+  50%{transform:translate(88px,154px);opacity:.95}
+  100%{transform:translate(82px,164px);opacity:0}
+}
+@keyframes hologramRight{
+  0%{transform:translate(718px,164px);opacity:0}
+  18%,78%{opacity:.82}
+  50%{transform:translate(712px,154px);opacity:.95}
+  100%{transform:translate(718px,164px);opacity:0}
+}
+
+/* Floating stations hover over the ground with a soft teleport ring. */
+.hero-art .station{opacity:0;will-change:transform,opacity}
+.hero-art .station-left{animation:stationLeft 16s ease-in-out infinite;animation-delay:1s}
+.hero-art .station-right{animation:stationRight 16s ease-in-out infinite;animation-delay:1s}
+@keyframes stationLeft{
+  0%{transform:translate(154px,268px);opacity:0}
+  16%,84%{opacity:.95}
+  50%{transform:translate(154px,258px);opacity:1}
+  100%{transform:translate(154px,268px);opacity:0}
+}
+@keyframes stationRight{
+  0%{transform:translate(646px,268px);opacity:0}
+  16%,84%{opacity:.95}
+  50%{transform:translate(646px,258px);opacity:1}
+  100%{transform:translate(646px,268px);opacity:0}
+}
+.hero-art .station-beacon{
+  filter:drop-shadow(0 0 6px rgba(127,231,255,.95));
+  animation:starTwinkle 2.8s ease-in-out infinite}
+.hero-art .station-ring{
+  opacity:.55;transform-box:fill-box;transform-origin:50% 50%;
+  animation:stationRing 3.6s ease-in-out infinite}
+@keyframes stationRing{
+  0%,100%{transform:scale(.82);opacity:.3}
+  50%{transform:scale(1.12);opacity:.75}
+}
+
+/* Drones appear slowly, drift toward the center and back, rotors spinning. */
+.hero-art .drone{opacity:0;will-change:transform,opacity}
+.hero-art .drone-left{animation:droneLeft 22s ease-in-out infinite}
+.hero-art .drone-right{animation:droneRight 22s ease-in-out infinite}
+@keyframes droneLeft{
+  0%{transform:translate(104px,132px);opacity:0}
+  16%,82%{opacity:.96}
+  50%{transform:translate(218px,104px);opacity:1}
+  100%{transform:translate(104px,132px);opacity:0}
+}
+@keyframes droneRight{
+  0%{transform:translate(696px,132px);opacity:0}
+  16%,82%{opacity:.96}
+  50%{transform:translate(582px,104px);opacity:1}
+  100%{transform:translate(696px,132px);opacity:0}
+}
+.hero-art .rotor{
+  transform-box:fill-box;transform-origin:50% 50%;
+  animation:rotorSpin .55s ease-in-out infinite}
+@keyframes rotorSpin{
+  0%,100%{transform:scaleX(1)}
+  50%{transform:scaleX(.35)}
+}
+.hero-art .drone-eye{
+  filter:drop-shadow(0 0 5px rgba(127,231,255,.95));
+  animation:starTwinkle 3.2s ease-in-out infinite}
+
+/* Flying cars glide slowly along the light lanes from both sides. */
+.hero-art .flying-car{opacity:0;will-change:transform,opacity}
+.hero-art .car-left{animation:carLeft 24s ease-in-out infinite;animation-delay:2.5s}
+.hero-art .car-right{animation:carRight 24s ease-in-out infinite;animation-delay:2.5s}
+@keyframes carLeft{
+  0%{transform:translate(76px,214px);opacity:0}
+  15%,82%{opacity:.97}
+  50%{transform:translate(252px,188px);opacity:1}
+  100%{transform:translate(76px,214px);opacity:0}
+}
+@keyframes carRight{
+  0%{transform:translate(724px,214px);opacity:0}
+  15%,82%{opacity:.97}
+  50%{transform:translate(548px,188px);opacity:1}
+  100%{transform:translate(724px,214px);opacity:0}
+}
+.hero-art .car-trail{opacity:.65;animation:carTrail 1.8s ease-in-out infinite}
+@keyframes carTrail{
+  0%,100%{opacity:.35}
+  50%{opacity:.85}
+}
+
+/* Friendly robots stand at both sides, bobbing gently and waving. */
+.hero-art .robot{opacity:0;will-change:transform,opacity}
+.hero-art .robot-left{animation:robotLeft 18s ease-in-out infinite;animation-delay:.6s}
+.hero-art .robot-right{animation:robotRight 18s ease-in-out infinite;animation-delay:.6s}
+@keyframes robotLeft{
+  0%{transform:translate(66px,292px);opacity:0}
+  14%,86%{opacity:.98}
+  50%{transform:translate(66px,284px);opacity:1}
+  100%{transform:translate(66px,292px);opacity:0}
+}
+@keyframes robotRight{
+  0%{transform:translate(734px,292px);opacity:0}
+  14%,86%{opacity:.98}
+  50%{transform:translate(734px,284px);opacity:1}
+  100%{transform:translate(734px,292px);opacity:0}
+}
+.hero-art .robot-arm{
+  transform-box:fill-box;transform-origin:50% 100%;
+  animation:robotWave 2.6s ease-in-out infinite}
+@keyframes robotWave{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(9deg)}
+}
+.hero-art .robot-right .robot-arm{animation-name:robotWaveMirror}
+@keyframes robotWaveMirror{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(-9deg)}
+}
+.hero-art .robot-eye{
+  transform-box:fill-box;transform-origin:50% 50%;
+  animation:robotBlink 4.8s ease-in-out infinite}
+@keyframes robotBlink{
+  0%,92%,100%{transform:scaleY(1)}
+  96%{transform:scaleY(.15)}
+}
+.hero-art .robot-antenna,.hero-art .robot-core{
+  filter:drop-shadow(0 0 6px rgba(127,231,255,.95));
+  animation:starTwinkle 3s ease-in-out infinite}
+
+/* Small delivery pods float high on both sides of the future sky. */
+.hero-art .pod{opacity:0;will-change:transform,opacity}
+.hero-art .pod-left{animation:podLeft 20s ease-in-out infinite;animation-delay:4s}
+.hero-art .pod-right{animation:podRight 20s ease-in-out infinite;animation-delay:4s}
+@keyframes podLeft{
+  0%{transform:translate(176px,76px);opacity:0}
+  18%,80%{opacity:.9}
+  50%{transform:translate(238px,64px);opacity:1}
+  100%{transform:translate(176px,76px);opacity:0}
+}
+@keyframes podRight{
+  0%{transform:translate(624px,76px);opacity:0}
+  18%,80%{opacity:.9}
+  50%{transform:translate(562px,64px);opacity:1}
+  100%{transform:translate(624px,76px);opacity:0}
+}
+
+/* Reduced motion / accessibility stop: everything stays visible and still. */
+@media (prefers-reduced-motion:reduce){
+  .hero-art .light-lane,.hero-art .hologram,.hero-art .station,
+  .hero-art .station-beacon,.hero-art .station-ring,.hero-art .drone,
+  .hero-art .rotor,.hero-art .drone-eye,.hero-art .flying-car,
+  .hero-art .car-trail,.hero-art .robot,.hero-art .robot-arm,
+  .hero-art .robot-eye,.hero-art .robot-antenna,.hero-art .robot-core,
+  .hero-art .pod{animation:none!important}
+  .hero-art .hologram-left{opacity:.8;transform:translate(86px,158px)}
+  .hero-art .hologram-right{opacity:.8;transform:translate(714px,158px)}
+  .hero-art .station-left{opacity:.95;transform:translate(154px,262px)}
+  .hero-art .station-right{opacity:.95;transform:translate(646px,262px)}
+  .hero-art .drone-left{opacity:.95;transform:translate(164px,116px)}
+  .hero-art .drone-right{opacity:.95;transform:translate(636px,116px)}
+  .hero-art .car-left{opacity:.95;transform:translate(168px,200px)}
+  .hero-art .car-right{opacity:.95;transform:translate(632px,200px)}
+  .hero-art .robot-left{opacity:1;transform:translate(66px,288px)}
+  .hero-art .robot-right{opacity:1;transform:translate(734px,288px)}
+  .hero-art .pod-left{opacity:.9;transform:translate(208px,70px)}
+  .hero-art .pod-right{opacity:.9;transform:translate(592px,70px)}
+}
+html.a11y-no-motion .hero-art .hologram-left{opacity:.8;transform:translate(86px,158px)}
+html.a11y-no-motion .hero-art .hologram-right{opacity:.8;transform:translate(714px,158px)}
+html.a11y-no-motion .hero-art .station-left{opacity:.95;transform:translate(154px,262px)}
+html.a11y-no-motion .hero-art .station-right{opacity:.95;transform:translate(646px,262px)}
+html.a11y-no-motion .hero-art .drone-left{opacity:.95;transform:translate(164px,116px)}
+html.a11y-no-motion .hero-art .drone-right{opacity:.95;transform:translate(636px,116px)}
+html.a11y-no-motion .hero-art .car-left{opacity:.95;transform:translate(168px,200px)}
+html.a11y-no-motion .hero-art .car-right{opacity:.95;transform:translate(632px,200px)}
+html.a11y-no-motion .hero-art .robot-left{opacity:1;transform:translate(66px,288px)}
+html.a11y-no-motion .hero-art .robot-right{opacity:1;transform:translate(734px,288px)}
+html.a11y-no-motion .hero-art .pod-left{opacity:.9;transform:translate(208px,70px)}
+html.a11y-no-motion .hero-art .pod-right{opacity:.9;transform:translate(592px,70px)}
