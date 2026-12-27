@@ -56,30 +56,80 @@
     });
   }
 
-  // Reveal-on-scroll: elements enter once, with a light stagger, then stay
-  // exactly in place, still and readable. They never slide back out.
-  var revealEls = document.querySelectorAll(".reveal");
+  // Symmetric reveal: right column enters from the right, left column
+  // from the left, centre from below; mirrored delays on both sides.
+  // An item is only reset after it has fully left the viewport, so
+  // anything visible is always exactly in place (opacity 1, no offset),
+  // then it can enter again symmetrically on the way back.
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  revealEls.forEach(function (el) {
-    var siblings = el.parentElement
-      ? Array.prototype.filter.call(el.parentElement.children, function (c) {
-          return c.classList && c.classList.contains("reveal");
-        })
-      : [el];
-    var idx = siblings.indexOf(el);
-    el.style.setProperty("--reveal-delay", Math.min(idx, 5) * 70 + "ms");
+  var contactForm = document.getElementById("leadForm");
+  function lockContact() {
+    revealEls.forEach(function (el) {
+      if (el.closest && el.closest(".contact")) {
+        el.dataset.locked = "1";
+        el.classList.add("in");
+      }
+    });
+  }
+  if (contactForm) {
+    contactForm.addEventListener("focusin", lockContact);
+    contactForm.addEventListener("input", lockContact);
+  }
+  function assignSymmetry() {
+    var groups = {};
+    revealEls.forEach(function (el) {
+      var key = el.parentElement ? revealEls.indexOf(el.parentElement) : -1;
+      var parent = el.parentElement;
+      var id = parent ? (parent.className || parent.tagName) + "|" +
+        Array.prototype.indexOf.call(document.querySelectorAll("*"), parent) : "none";
+      (groups[id] = groups[id] || []).push(el);
+    });
+    Object.keys(groups).forEach(function (id) {
+      groups[id].forEach(function (el, i) {
+        var parent = el.parentElement;
+        var dir = "from-bottom";
+        if (parent) {
+          var pr = parent.getBoundingClientRect();
+          var r = el.getBoundingClientRect();
+          if (pr.width > 0 && r.width > pr.width * 0.72) {
+            // Full-width rows alternate in mirrored pairs.
+            dir = i % 2 === 0 ? "from-right" : "from-left";
+            if (el.matches("h2,.section-head,.contact-intro,.contact-trust,.direct-mail,.credit,.footer-mail,.footer-logo-link,.submit-btn")) dir = "from-bottom";
+          } else if (pr.width > 0) {
+            var rel = (r.left + r.width / 2 - pr.left) / pr.width;
+            // RTL: rel > .5 is the visual right half.
+            if (rel > 0.58) dir = "from-right";
+            else if (rel < 0.42) dir = "from-left";
+          }
+        }
+        el.classList.remove("from-right", "from-left", "from-bottom");
+        el.classList.add(dir);
+        // Mirrored delay: both sides together, centre first.
+        el.style.setProperty("--reveal-delay", dir === "from-bottom" ? "0ms" : "90ms");
+      });
+    });
+  }
+  assignSymmetry();
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(assignSymmetry, 150);
   });
   if (!reduceMotion && "IntersectionObserver" in window && revealEls.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
+        var el = entry.target;
         if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
+          el.classList.add("in");
+        } else if (!el.dataset.locked) {
+          var r = el.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          // Reset only once fully off-screen: never offset while visible.
+          if (r.bottom < 0 || r.top > vh) el.classList.remove("in");
         }
       });
-      // Trigger slightly before the item is on screen, so it has settled
-      // in its normal place by the time it is read or filled in.
-    }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+    }, { threshold: 0, rootMargin: "14% 0px 14% 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
