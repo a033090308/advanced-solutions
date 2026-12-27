@@ -929,3 +929,9 @@ html,body,main{overflow-x:hidden;overflow-x:clip}
   @keyframes enterRight{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @keyframes enterLeft{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
+
+/* footer logo: click returns to top */
+.footer-logo-link{display:inline-block;cursor:pointer;border-radius:24px;text-decoration:none}
+.footer-logo-link:hover{cursor:pointer}
+.footer-logo-link:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
