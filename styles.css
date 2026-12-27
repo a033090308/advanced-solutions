@@ -766,3 +766,29 @@ h1 .accent{color:#8ec9ff}
   .submit-btn,.submit-btn svg,.field label,.field label svg{transition:none}
   .submit-btn:hover,.submit-btn:hover svg{transform:none}
 }
+
+/* ---------- examples: what else can be built ---------- */
+.examples{margin-top:34px}
+.examples .section-head{margin-bottom:20px}
+.examples-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.example-card{display:flex;align-items:flex-start;gap:14px;min-width:0;padding:18px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  transition:border-color .18s ease,background .18s ease}
+.example-card:hover{border-color:rgba(142,201,255,.4);background:rgba(255,255,255,.065)}
+.example-icon{display:inline-grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:14px;
+  background:rgba(37,99,235,.16);border:1px solid rgba(142,201,255,.35);color:#8ec9ff}
+.example-icon svg{width:25px;height:25px;display:block}
+.example-card h3{color:#fff;font-size:1.08rem;line-height:1.35;margin:2px 0 5px}
+.example-card p{color:#b9cde4;font-size:.96rem;line-height:1.6;margin:0}
+@media (max-width:640px){
+  .examples{margin-top:28px}
+  .examples-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .example-card{padding:15px 14px;gap:12px;border-radius:14px}
+  .example-icon{width:44px;height:44px;border-radius:12px}
+  .example-icon svg{width:23px;height:23px}
+  .example-card h3{font-size:1.02rem}
+  .example-card p{font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .example-card{transition:none}
+}
