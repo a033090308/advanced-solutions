@@ -58,7 +58,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.rot-word:first-child{opacity:1}</style></noscript>
 </head>
 <body id="top">
@@ -77,8 +77,8 @@
 
 <header class="hero">
   <!-- תמונה עתידנית בחוץ: סצנת SVG מוטמעת -->
-  <div class="hero-art enter-down" aria-hidden="true">
-    <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+  <div class="hero-art enter-down">
+    <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#00124a"/><stop offset=".6" stop-color="#002a8f"/><stop offset="1" stop-color="#0047c7"/>
@@ -100,6 +100,30 @@
       <g class="svg-orbit" fill="none" stroke="url(#glow)" stroke-width="2" opacity=".8">
         <ellipse cx="400" cy="160" rx="250" ry="62"/>
         <ellipse cx="400" cy="160" rx="180" ry="44" opacity=".6"/>
+      </g>
+      <g class="future-stars" fill="#dff6ff">
+        <circle class="star" cx="52" cy="104" r="1.7"/><circle class="star" cx="748" cy="104" r="1.7"/>
+        <circle class="star" cx="150" cy="34" r="1.5"/><circle class="star" cx="650" cy="34" r="1.5"/>
+        <circle class="star" cx="252" cy="66" r="1.8"/><circle class="star" cx="548" cy="66" r="1.8"/>
+        <circle class="star" cx="348" cy="104" r="1.4"/><circle class="star" cx="452" cy="104" r="1.4"/>
+        <circle class="star" cx="96" cy="196" r="1.4"/><circle class="star" cx="704" cy="196" r="1.4"/>
+      </g>
+      <g class="future-rings" fill="none" stroke="url(#glow)" stroke-width="1.6">
+        <ellipse class="future-ring ring-1" cx="400" cy="168" rx="310" ry="78"/>
+        <ellipse class="future-ring ring-2" cx="400" cy="168" rx="310" ry="78"/>
+        <ellipse class="future-ring ring-3" cx="400" cy="168" rx="310" ry="78"/>
+      </g>
+      <g class="future-network" fill="none" stroke="#54c8ff" stroke-width="1.3">
+        <path class="net-line" d="M96 196 L190 150 L286 178 L400 128 L514 178 L610 150 L704 196"/>
+        <path class="net-line" d="M190 150 L252 96 L400 78 L548 96 L610 150"/>
+        <path class="net-line" d="M286 178 L348 226 L452 226 L514 178"/>
+        <g fill="#b3f5ff" stroke="none">
+          <circle class="net-node" cx="96" cy="196" r="3.4"/><circle class="net-node" cx="704" cy="196" r="3.4"/>
+          <circle class="net-node" cx="190" cy="150" r="3.8"/><circle class="net-node" cx="610" cy="150" r="3.8"/>
+          <circle class="net-node" cx="286" cy="178" r="3.4"/><circle class="net-node" cx="514" cy="178" r="3.4"/>
+          <circle class="net-node" cx="252" cy="96" r="3"/><circle class="net-node" cx="548" cy="96" r="3"/>
+          <circle class="net-node" cx="400" cy="78" r="4.2"/><circle class="net-node" cx="400" cy="128" r="3.6"/>
+        </g>
       </g>
       <g class="svg-clouds" fill="#eaf7ff">
         <g class="cloud cloud-1">
@@ -133,6 +157,33 @@
           <path class="bird bird-3" d="M-38 34 Q-33 29 -28 34 Q-23 29 -18 34"/>
         </g>
       </g>
+      <g class="future-towers">
+        <g class="tower tower-1">
+          <path d="M206 340 L222 168 L238 132 L254 168 L268 340 Z"/>
+          <path class="tower-edge" d="M238 132 V340"/>
+          <circle class="tower-beacon" cx="238" cy="124" r="4"/>
+        </g>
+        <g class="tower tower-1">
+          <path d="M532 340 L546 168 L562 132 L578 168 L594 340 Z"/>
+          <path class="tower-edge" d="M562 132 V340"/>
+          <circle class="tower-beacon" cx="562" cy="124" r="4"/>
+        </g>
+        <g class="tower tower-2">
+          <path d="M148 340 L160 222 L172 198 L184 222 L194 340 Z"/>
+          <path class="tower-edge" d="M172 198 V340"/>
+          <circle class="tower-beacon" cx="172" cy="191" r="3.2"/>
+        </g>
+        <g class="tower tower-2">
+          <path d="M606 340 L616 222 L628 198 L640 222 L652 340 Z"/>
+          <path class="tower-edge" d="M628 198 V340"/>
+          <circle class="tower-beacon" cx="628" cy="191" r="3.2"/>
+        </g>
+        <g class="tower tower-3">
+          <path d="M384 340 L394 214 L400 188 L406 214 L416 340 Z"/>
+          <path class="tower-edge" d="M400 188 V340"/>
+          <circle class="tower-beacon" cx="400" cy="180" r="3.6"/>
+        </g>
+      </g>
       <g fill="#001a5e" stroke="#00b0ff" stroke-width="1.4">
         <path class="build build-1" d="M0 340 V250 h50 v-40 h40 v130 Z"/>
         <path class="build build-2" d="M110 340 V200 h46 v-56 h34 v196 Z"/>
@@ -147,11 +198,15 @@
         <rect x="24" y="272" width="8" height="8"/><rect x="340" y="288" width="10" height="8"/>
         <rect x="430" y="288" width="10" height="8"/>
       </g>
+      <g class="future-grid" fill="none" stroke="#00b0ff" stroke-width="1.2">
+        <path d="M400 306 L40 340 M400 306 L220 340 M400 306 L400 340 M400 306 L580 340 M400 306 L760 340"/>
+        <path d="M120 326 Q400 306 680 326"/>
+      </g>
       <line class="build-line" x1="0" y1="332" x2="800" y2="332" stroke="url(#glow)" stroke-width="3" stroke-linecap="round"/>
       <path d="M0 318 Q200 288 400 312 T800 306 V340 H0 Z" fill="#000d33" opacity=".9"/>
       <path d="M0 318 Q200 288 400 312 T800 306" fill="none" stroke="url(#glow)" stroke-width="2.5"/>
     </svg>
-    <span class="hero-logo-wrap"><img class="hero-logo" src="logo-dark.jpg" alt="לוגו פתרונות מתקדמים" width="1024" height="1024"></span>
+    <a class="hero-logo-wrap hero-logo-link" href="#contact" aria-label="מעבר לטופס יצירת קשר"><img class="hero-logo" src="logo-dark.jpg" alt="" width="1024" height="1024"></a>
   </div>
 
   <h1 class="enter-right hero-title" data-text="פתרונות מתקדמים">פתרונות <span class="accent">מתקדמים</span></h1>
@@ -441,6 +496,6 @@
   </section>
 </div>
 
-<script src="app.js?v=35" defer></script>
+<script src="app.js?v=36" defer></script>
 </body>
 </html>
