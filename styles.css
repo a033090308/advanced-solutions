@@ -1116,3 +1116,126 @@ html,body,main{overflow-x:hidden;overflow-x:clip}
   .btn.btn-small,.footer-logo-link,.device figcaption,.credit,
   .direct-mail.in,.thanks-icon,.contact{animation:none!important}
 }
+
+/* ---------- v29: more movement, still gentle animations ---------- */
+/* Cards float higher with a soft mirrored sway; text stays sharp. */
+@keyframes gentleFloat{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-8px) rotate(.35deg)}}
+@keyframes gentleFloatMirror{0%,100%{transform:translateY(-8px) rotate(.35deg)}50%{transform:translateY(0) rotate(-.35deg)}}
+.card.in,.example-card.in{animation-duration:5s}
+.why li.in{animation-duration:5.5s}
+/* Icons bob and sway more clearly. */
+@keyframes iconSway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.card-icon,.example-icon{animation-duration:3.8s}
+.thanks-icon{animation-duration:3.4s}
+/* Headings, tagline and captions drift a little more. */
+@keyframes headingSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.section-head.in,.why h2,.devices h2,.contact h2{animation-duration:5.5s}
+.tagline,.word-rotator,.credit,.direct-mail.in{animation-duration:6s}
+.device figcaption{animation-duration:5s}
+/* Buttons breathe more and shine sooner/brighter. */
+@keyframes buttonBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.025)}}
+.btn.btn-small{animation-duration:3.6s}
+.btn.btn-small::after,.submit-btn::after,.thanks-btn::after{
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.48) 50%,transparent 68%);
+  animation-duration:4s}
+/* Logos and device mockups float higher. */
+@keyframes logoGentleFloat{0%,100%{transform:translateX(50%) translateY(0) rotate(-.6deg)}50%{transform:translateX(50%) translateY(-9px) rotate(.6deg)}}
+.hero-logo{animation-duration:5s}
+.footer-logo-link{animation-duration:5s}
+@keyframes deviceGentleFloat{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-10px) rotate(.8deg)}}
+.device.in>svg{animation-duration:5.2s}
+/* Enter/exit on scroll: a bit farther, still symmetric and settled. */
+.reveal{transition:opacity .85s ease,transform .85s cubic-bezier(.22,.8,.28,1)}
+.reveal.from-right{transform:translateX(56px) scale(.98)}
+.reveal.from-left{transform:translateX(-56px) scale(.98)}
+.reveal.from-bottom{transform:translateY(42px) scale(.985)}
+.reveal.in.from-right,.reveal.in.from-left,.reveal.in.from-bottom{opacity:1;transform:none}
+/* Title glow sweeps a little faster and brighter, letters stay readable. */
+.hero h1.hero-title::after{animation-duration:5.5s;filter:drop-shadow(0 0 10px rgba(140,220,255,.55))}
+/* Background light moves more: faster grid, stronger breathing halos. */
+.bg-grid{opacity:.07;animation-duration:18s}
+.aurora{opacity:.18}
+.aurora1{animation-duration:18s}
+.aurora2{animation-duration:21s}
+/* Section divider light pulses gently. */
+@keyframes dividerPulse{0%,100%{width:72px;opacity:.65}50%{width:112px;opacity:1}}
+.section-head h2::after,.devices h2::after,.why h2::after,.device figcaption::after{
+  animation:dividerPulse 4.5s ease-in-out infinite}
+/* Form stays still while filling; only its glow breathes stronger. */
+@keyframes contactGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 46px rgba(0,0,0,.30)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 46px rgba(0,0,0,.30),0 0 48px rgba(37,99,235,.32)}}
+.contact{animation-duration:7s}
+@media (max-width:640px){
+  /* Phone: clear movement, no clipping or sideways shift. */
+  @keyframes gentleFloat{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-6px) rotate(.25deg)}}
+  @keyframes gentleFloatMirror{0%,100%{transform:translateY(-6px) rotate(.25deg)}50%{transform:translateY(0) rotate(-.25deg)}}
+  .reveal.from-right{transform:translate(20px,18px) scale(.985)}
+  .reveal.from-left{transform:translate(-20px,18px) scale(.985)}
+  .reveal.from-bottom{transform:translateY(28px) scale(.985)}
+  .reveal.in.from-right,.reveal.in.from-left,.reveal.in.from-bottom{transform:none}
+  .bg-grid{opacity:.055}
+  .aurora{opacity:.14}
+}
+@media (prefers-reduced-motion:reduce){
+  .card.in,.example-card.in,.card-icon,.example-icon,.section-head.in,
+  .why h2,.devices h2,.contact h2,.why li.in,.tagline,.word-rotator,
+  .btn.btn-small,.hero-logo,.footer-logo-link,.device figcaption,.credit,
+  .direct-mail.in,.thanks-icon,.contact,.device.in>svg,.bg-grid,
+  .aurora1,.aurora2,.hero h1.hero-title::after,
+  .btn.btn-small::after,.submit-btn::after,.thanks-btn::after,
+  .section-head h2::after,.devices h2::after,.why h2::after,
+  .device figcaption::after{animation:none!important}
+  .reveal,.reveal.from-right,.reveal.from-left,.reveal.from-bottom{
+    opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ---------- v30: all cards neat, uniform and symmetric ---------- */
+.services{align-items:stretch}
+.examples-grid{align-items:stretch;grid-auto-rows:1fr}
+.services{gap:18px}
+.examples-grid{gap:18px}
+.card,.example-card{
+  box-sizing:border-box;width:100%;height:100%;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  text-align:center;border-radius:18px;
+  border:1px solid rgba(142,201,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.32)}
+.card{padding:28px 22px 26px;min-height:264px}
+.example-card{padding:24px 20px 22px;min-height:218px;gap:0}
+.card-icon,.example-icon{
+  flex:0 0 auto;display:grid;place-items:center;margin:0 auto;
+  border-radius:18px}
+.card-icon{width:62px;height:62px;max-width:62px;max-height:62px}
+.card-icon svg{width:30px;height:30px;max-width:30px;max-height:30px}
+.example-icon{width:54px;height:54px;max-width:54px;max-height:54px}
+.example-icon svg{width:25px;height:25px;max-width:25px;max-height:25px}
+.card h2,.example-card h3{
+  width:100%;margin:16px 0 8px;text-align:center;text-wrap:balance;overflow-wrap:break-word}
+.card h2{font-size:1.42rem;line-height:1.3;min-height:1.3em}
+.example-card h3{font-size:1.12rem;line-height:1.35;min-height:2.7em;
+  display:flex;align-items:center;justify-content:center}
+.card p,.example-card p{
+  width:100%;max-width:32ch;margin:0 auto;text-align:center;text-wrap:pretty;overflow-wrap:break-word}
+.card p{font-size:1rem;line-height:1.65}
+.example-card p{font-size:.97rem;line-height:1.62}
+.example-card>div{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+@media (min-width:1280px){
+  /* 10 example cards = two perfectly symmetric rows of five. */
+  .examples-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .example-card{padding:22px 16px 20px}
+}
+@media (max-width:900px) and (min-width:641px){
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .examples-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media (max-width:640px){
+  .services,.examples-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .card{min-height:238px;padding:24px 18px 22px}
+  .example-card{min-height:204px;padding:21px 17px 19px}
+  .card-icon{width:58px;height:58px;max-width:58px;max-height:58px}
+  .example-icon{width:50px;height:50px;max-width:50px;max-height:50px}
+  .example-card h3{min-height:0}
+}
+@media (max-width:360px){
+  .card,.example-card{padding-inline:14px}
+  .card p,.example-card p{max-width:30ch}
+}
