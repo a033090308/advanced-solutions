@@ -699,3 +699,70 @@ h1 .accent{color:#8ec9ff}
   .thanks-card h3{font-size:1.45rem}
   .thanks-btn{width:100%}
 }
+
+/* ---------- contact form: premium upgrade ---------- */
+.contact{position:relative;padding:40px 30px 30px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  border:1px solid rgba(142,201,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 54px rgba(0,0,0,.34)}
+.contact::before{display:block;content:"";position:absolute;inset-inline:12%;top:-1px;height:2px;border-radius:2px;
+  padding:0;-webkit-mask:none;mask:none;animation:none;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(94,168,247,.85),transparent)}
+.contact h2{font-size:clamp(1.7rem,5.5vw,2.05rem);font-weight:800;letter-spacing:.2px;margin-bottom:10px}
+.contact-intro{font-size:1.04rem;line-height:1.65;margin-bottom:16px}
+.contact-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0 auto 26px;
+  color:#cfe2f6;font-size:.95rem;font-weight:600}
+.contact-trust span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.contact-trust svg{width:16px;height:16px;color:#5ea8f7;flex:0 0 auto}
+.lead-form{max-width:640px;gap:20px 16px;padding:30px 28px 26px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(13,38,72,.72),rgba(8,26,52,.78));
+  border:1px solid rgba(142,201,255,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(6,20,40,.25),0 22px 48px rgba(0,0,0,.38)}
+.field{gap:9px}
+.field label{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:700;color:#e3eefb;
+  transition:color .18s ease}
+.field label svg{width:18px;height:18px;color:#7fb6f2;flex:0 0 auto;transition:color .18s ease}
+.field:focus-within label{color:#fff}
+.field:focus-within label svg{color:#5ea8f7}
+.field input,.field select,.field textarea{min-height:56px;padding:14px 16px;border-radius:13px;
+  background:rgba(5,18,38,.62);border:1.5px solid rgba(142,201,255,.3);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.32)}
+.field textarea{min-height:118px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#5ea8f7;
+  background:rgba(9,30,60,.8);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.24),0 0 0 4px rgba(59,130,246,.3),0 10px 26px rgba(0,0,0,.28)}
+.submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:58px;border-radius:13px;font-size:1.12rem;font-weight:800;letter-spacing:.2px;margin-top:4px;
+  border:1px solid rgba(147,197,253,.55);
+  background:linear-gradient(180deg,#3b82f6,#2563eb 55%,#1d4ed8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(37,99,235,.42);
+  transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}
+.submit-btn svg{width:20px;height:20px;flex:0 0 auto;transition:transform .18s ease}
+.submit-btn:hover{background:linear-gradient(180deg,#4a8df7,#2f6fe4 55%,#2158d6);filter:brightness(1.04);
+  transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 36px rgba(37,99,235,.48)}
+.submit-btn:hover svg{transform:translateX(-3px)}
+.submit-btn:active{transform:translateY(0);filter:brightness(.97);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.25),0 8px 20px rgba(37,99,235,.36)}
+.submit-btn[disabled]{background:#3b5b8f;border-color:#3b5b8f;box-shadow:none;filter:none}
+.thanks-card{max-width:640px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(13,38,72,.72),rgba(8,26,52,.78));
+  border-color:rgba(142,201,255,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 22px 48px rgba(0,0,0,.38)}
+.contact .direct-mail{margin-top:22px}
+@media (max-width:640px){
+  .contact{padding:30px 14px 26px;border-radius:18px}
+  .contact-trust{gap:6px 16px;font-size:.9rem;margin-bottom:20px}
+  .lead-form{gap:16px;padding:22px 16px 20px;border-radius:16px}
+  .field input,.field select,.field textarea{min-height:54px;padding:13px 14px}
+  .field select{padding-inline-end:40px}
+  .submit-btn{min-height:56px;font-size:1.08rem}
+}
+@media (max-width:360px){
+  .contact{padding-inline:11px}
+  .contact-trust{font-size:.86rem;gap:5px 12px}
+  .lead-form{padding-inline:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .submit-btn,.submit-btn svg,.field label,.field label svg{transition:none}
+  .submit-btn:hover,.submit-btn:hover svg{transform:none}
+}

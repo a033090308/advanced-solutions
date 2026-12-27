@@ -100,6 +100,7 @@
         return;
       }
       submitBtn.disabled = true;
+      var submitLabel = submitBtn.innerHTML;
       submitBtn.textContent = "שולח...";
       statusEl.hidden = true;
       fetch("https://formsubmit.co/ajax/a033090308@gmail.com", {
@@ -129,7 +130,7 @@
         setStatus("השליחה לא הצליחה. אפשר לנסות שוב, או לכתוב לנו ל-a033090308@gmail.com.", "error");
       }).finally(function () {
         submitBtn.disabled = false;
-        submitBtn.textContent = "שליחת פנייה";
+        submitBtn.innerHTML = submitLabel;
       });
     });
     if (anotherBtn) {
