@@ -1817,9 +1817,9 @@ html.a11y-no-motion .hero-art .future-robots,html.a11y-no-motion .hero-art .futu
 @media (prefers-reduced-motion:reduce){.hero-art .future-grid{animation:none!important;opacity:.3!important}}
 html.a11y-no-motion .hero-art .future-grid{opacity:.3!important}
 
-/* ---------- v39: caption inside the hero scene, appearing as the city builds ---------- */
-/* The scene starts empty; the caption fades/rises in gradually together with
-   the buildings (not at the very start), then rests with a gentle glow. */
+/* ---------- v40: caption inside the hero scene, appearing slowly as the city builds ---------- */
+/* The scene starts empty; the caption appears very slowly and gradually together
+   with the buildings (a long, gentle reveal), then rests with a gentle glow. */
 .hero-art .scene-caption{
   position:absolute;top:14px;left:50%;z-index:3;
   display:flex;align-items:center;justify-content:center;gap:12px;
@@ -1831,8 +1831,8 @@ html.a11y-no-motion .hero-art .future-grid{opacity:.3!important}
   text-shadow:0 0 16px rgba(80,200,255,.65),0 2px 12px rgba(0,0,0,.6);
   box-shadow:0 0 24px rgba(0,176,255,.35),inset 0 0 18px rgba(0,176,255,.18);
   opacity:0;transform:translate(-50%,14px);
-  animation:sceneCaptionIn 3.2s ease-in-out 2.4s both,
-            sceneCaptionGlow 7s ease-in-out 5.8s infinite;
+  animation:sceneCaptionIn 7.5s ease-in-out 3.5s both,
+            sceneCaptionGlow 8s ease-in-out 11.2s infinite;
   pointer-events:none;
 }
 .hero-art .scene-caption::before,.hero-art .scene-caption::after{
@@ -1840,13 +1840,15 @@ html.a11y-no-motion .hero-art .future-grid{opacity:.3!important}
   background:linear-gradient(90deg,transparent,#54c8ff);
   box-shadow:0 0 10px rgba(84,200,255,.8);
   transform-origin:center;opacity:0;
-  animation:sceneCaptionLine 2.6s ease-in-out 3s both;
+  animation:sceneCaptionLine 5.5s ease-in-out 4.5s both;
 }
 .hero-art .scene-caption::after{background:linear-gradient(90deg,#54c8ff,transparent)}
 @keyframes sceneCaptionIn{
-  0%{opacity:0;transform:translate(-50%,14px)}
-  55%{opacity:.65}
-  100%{opacity:1;transform:translate(-50%,0)}
+  0%{opacity:0;transform:translate(-50%,16px);filter:blur(6px)}
+  35%{opacity:.28}
+  60%{opacity:.55;filter:blur(3px)}
+  82%{opacity:.85}
+  100%{opacity:1;transform:translate(-50%,0);filter:blur(0)}
 }
 @keyframes sceneCaptionLine{
   from{opacity:0;transform:scaleX(0)}
