@@ -990,3 +990,94 @@ html,body,main{overflow-x:hidden;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   .hero h1.hero-title::after{animation:none!important;opacity:0}
 }
+
+/* ---------- v26: tasteful beauty layer — soft light, halos, polish ---------- */
+/* Slow, faint light grid behind everything (fixed, clipped, never overflows). */
+.bg-grid{display:block!important;opacity:.05;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 54px,rgba(127,201,255,.55) 54px 55px),
+    repeating-linear-gradient(90deg,transparent 0 54px,rgba(127,201,255,.55) 54px 55px);
+  animation:gridDrift 26s linear infinite}
+@keyframes gridDrift{from{background-position:0 0,0 0}to{background-position:0 55px,55px 0}}
+/* Two soft blue halos breathing very slowly, symmetric left/right. */
+.aurora{display:block!important;opacity:.14;filter:blur(80px)}
+.aurora1{animation:auroraDrift 24s ease-in-out infinite alternate}
+.aurora2{animation:auroraDrift 28s ease-in-out infinite alternate-reverse}
+.bg-gradient{background:
+  radial-gradient(900px 480px at 50% -120px,rgba(37,99,235,.28),transparent 65%),
+  linear-gradient(180deg,#0d2140 0,#0b1a30 460px,#0a1830 100%)}
+
+/* Glowing section dividers: a short centred light line under headings. */
+.section-head h2{position:relative;padding-bottom:14px}
+.section-head h2::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:88px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(94,168,247,.9),transparent)}
+.devices h2,.why h2{position:relative;padding-bottom:14px}
+.devices h2::after,.why h2::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:88px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(94,168,247,.9),transparent)}
+
+/* Soft halo inside the big panels, symmetric top-centre glow. */
+.devices,.why,.contact{
+  background:
+    radial-gradient(640px 300px at 50% -140px,rgba(59,130,246,.20),transparent 68%),
+    rgba(255,255,255,.045);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 46px rgba(0,0,0,.30)}
+
+/* Cards: lit border + deep shadow on hover, gentle top sheen. */
+.card,.example-card{position:relative;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  transition:opacity .75s ease,transform .75s cubic-bezier(.22,.8,.28,1),
+    border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.card:hover,.example-card:hover{
+  border-color:rgba(127,201,255,.65);
+  box-shadow:0 18px 42px rgba(0,0,0,.45),0 0 0 1px rgba(94,168,247,.25),0 0 34px rgba(37,99,235,.28)}
+.card-icon,.example-icon{
+  background:radial-gradient(circle at 35% 30%,rgba(59,130,246,.34),rgba(37,99,235,.14) 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.28)}
+
+/* Buttons: a soft shine that sweeps across slowly, readable always. */
+.btn.btn-small,.submit-btn,.thanks-btn{position:relative;overflow:hidden;isolation:isolate}
+.btn.btn-small::after,.submit-btn::after,.thanks-btn::after{content:"";position:absolute;inset:0;
+  z-index:1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.34) 50%,transparent 66%);
+  transform:translateX(130%);animation:buttonShine 5.5s ease-in-out infinite}
+.submit-btn::after{animation-delay:1.6s}
+@keyframes buttonShine{0%,62%{transform:translateX(130%)}92%,100%{transform:translateX(-130%)}}
+.btn.btn-small{box-shadow:0 10px 26px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.btn-small:hover{box-shadow:0 14px 32px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.32)}
+
+/* Device mockups: polished stage halo, deeper soft shadow, neat captions. */
+.device-stage{position:relative;padding:10px 6px 2px;border-radius:18px;
+  background:radial-gradient(560px 300px at 50% 88%,rgba(59,130,246,.20),transparent 70%)}
+.device svg{filter:drop-shadow(0 22px 34px rgba(0,0,0,.5)) drop-shadow(0 0 20px rgba(37,99,235,.22))}
+.device figcaption{position:relative;display:inline-block;padding-bottom:8px}
+.device figcaption::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:46px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(94,168,247,.85),transparent)}
+
+/* Footer: gentle halo + lit top edge, logo softly glowing. */
+.footer{position:relative;
+  background:
+    radial-gradient(720px 340px at 50% -160px,rgba(59,130,246,.26),transparent 68%),
+    #081426}
+.footer::before{display:block;content:"";position:absolute;inset-inline:8%;top:-1px;height:2px;
+  padding:0;-webkit-mask:none;mask:none;animation:none;pointer-events:none;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(94,168,247,.8),transparent)}
+.footer-logo{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 34px rgba(37,99,235,.30)}
+.hero-logo{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 30px rgba(37,99,235,.26)}
+
+@media (max-width:640px){
+  .bg-grid{opacity:.04}
+  .aurora{opacity:.11}
+  .devices,.why,.contact{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.28)}
+  .card:hover,.example-card:hover{box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 24px rgba(37,99,235,.22)}
+  .device-stage{padding-inline:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-grid,.aurora1,.aurora2,
+  .btn.btn-small::after,.submit-btn::after,.thanks-btn::after{animation:none!important}
+  .btn.btn-small::after,.submit-btn::after,.thanks-btn::after{opacity:0}
+  .card,.example-card{transition:none}
+}
