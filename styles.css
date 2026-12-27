@@ -1816,3 +1816,60 @@ html.a11y-no-motion .hero-art .future-robots,html.a11y-no-motion .hero-art .futu
 
 @media (prefers-reduced-motion:reduce){.hero-art .future-grid{animation:none!important;opacity:.3!important}}
 html.a11y-no-motion .hero-art .future-grid{opacity:.3!important}
+
+/* ---------- v39: caption inside the hero scene, appearing as the city builds ---------- */
+/* The scene starts empty; the caption fades/rises in gradually together with
+   the buildings (not at the very start), then rests with a gentle glow. */
+.hero-art .scene-caption{
+  position:absolute;top:14px;left:50%;z-index:3;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:max-content;max-width:min(94%,760px);margin:0;padding:9px 18px;
+  border:1px solid rgba(127,231,255,.55);border-radius:999px;
+  background:rgba(0,16,58,.55);backdrop-filter:blur(6px);
+  font-size:clamp(1rem,4.4vw,1.55rem);font-weight:800;line-height:1.4;
+  letter-spacing:.01em;text-align:center;color:#eaf7ff;white-space:nowrap;
+  text-shadow:0 0 16px rgba(80,200,255,.65),0 2px 12px rgba(0,0,0,.6);
+  box-shadow:0 0 24px rgba(0,176,255,.35),inset 0 0 18px rgba(0,176,255,.18);
+  opacity:0;transform:translate(-50%,14px);
+  animation:sceneCaptionIn 3.2s ease-in-out 2.4s both,
+            sceneCaptionGlow 7s ease-in-out 5.8s infinite;
+  pointer-events:none;
+}
+.hero-art .scene-caption::before,.hero-art .scene-caption::after{
+  content:"";flex:0 1 54px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#54c8ff);
+  box-shadow:0 0 10px rgba(84,200,255,.8);
+  transform-origin:center;opacity:0;
+  animation:sceneCaptionLine 2.6s ease-in-out 3s both;
+}
+.hero-art .scene-caption::after{background:linear-gradient(90deg,#54c8ff,transparent)}
+@keyframes sceneCaptionIn{
+  0%{opacity:0;transform:translate(-50%,14px)}
+  55%{opacity:.65}
+  100%{opacity:1;transform:translate(-50%,0)}
+}
+@keyframes sceneCaptionLine{
+  from{opacity:0;transform:scaleX(0)}
+  to{opacity:1;transform:scaleX(1)}
+}
+@keyframes sceneCaptionGlow{
+  0%,100%{box-shadow:0 0 20px rgba(0,176,255,.3),inset 0 0 16px rgba(0,176,255,.16)}
+  50%{box-shadow:0 0 34px rgba(0,200,255,.55),inset 0 0 22px rgba(0,200,255,.28)}
+}
+@media (max-width:560px){
+  .hero-art .scene-caption{top:10px;gap:8px;padding:7px 12px;
+    font-size:clamp(.92rem,4.6vw,1.12rem);white-space:normal}
+  .hero-art .scene-caption::before,.hero-art .scene-caption::after{flex-basis:20px}
+}
+/* Reduced motion / accessibility stop: caption simply visible, no movement. */
+@media (prefers-reduced-motion:reduce){
+  .hero-art .scene-caption{animation:none!important;opacity:1!important;
+    transform:translate(-50%,0)!important}
+  .hero-art .scene-caption::before,.hero-art .scene-caption::after{
+    animation:none!important;opacity:1!important;transform:none!important}
+}
+html.a11y-no-motion .hero-art .scene-caption{animation:none!important;
+  opacity:1!important;transform:translate(-50%,0)!important}
+html.a11y-no-motion .hero-art .scene-caption::before,
+html.a11y-no-motion .hero-art .scene-caption::after{animation:none!important;
+  opacity:1!important;transform:none!important}
