@@ -1730,3 +1730,89 @@ html.a11y-no-motion .hero-art .robot-left{opacity:1;transform:translate(66px,288
 html.a11y-no-motion .hero-art .robot-right{opacity:1;transform:translate(734px,288px)}
 html.a11y-no-motion .hero-art .pod-left{opacity:.9;transform:translate(208px,70px)}
 html.a11y-no-motion .hero-art .pod-right{opacity:.9;transform:translate(592px,70px)}
+
+
+/* ---------- v38: מרכזיות + משפכי לידים, symmetric grids ---------- */
+/* 8 service cards = two symmetric rows of four on desktop. */
+@media (min-width:901px){
+  .services{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .services .card{padding:26px 18px 24px}
+}
+/* 12 example cards = three symmetric rows of four on wide screens
+   (three columns on regular desktop, two on tablet, one on phone). */
+@media (min-width:1280px){
+  .examples-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+}
+
+/* ---------- v38: hero scene starts empty and builds up slowly ---------- */
+/* Every layer of the opening picture begins invisible and fades/builds in
+   gradually, in a calm symmetric order. No initial flash of the full scene:
+   group opacity starts at 0 and delayed child animations fill backwards. */
+.hero-art .svg-pulse,.hero-art .sky-stars,.hero-art .future-stars,
+.hero-art .svg-orbit,.hero-art .future-rings,.hero-art .future-network,
+.hero-art .svg-clouds,.hero-art .svg-birds,.hero-art .future-towers,
+.hero-art .buildings,.hero-art .svg-windows,.hero-art .future-grid,
+.hero-art .scene-ground,.hero-art .future-lanes,.hero-art .holograms,
+.hero-art .future-stations,.hero-art .future-drones,.hero-art .flying-cars,
+.hero-art .future-robots,.hero-art .future-pods{
+  opacity:0;animation:sceneBuild 2.6s ease-in-out both}
+@keyframes sceneBuild{from{opacity:0}to{opacity:1}}
+.hero-art .scene-ground{animation-delay:.25s}
+.hero-art .svg-pulse{animation-delay:.45s}
+.hero-art .sky-stars{animation-delay:.7s}
+.hero-art .future-stars{animation-delay:1s}
+.hero-art .buildings{animation-delay:.55s}
+.hero-art .future-towers{animation-delay:.95s}
+.hero-art .svg-windows{animation-delay:1.9s}
+.hero-art .future-grid{animation:sceneBuildGrid 2.6s ease-in-out 2.1s both}
+@keyframes sceneBuildGrid{from{opacity:0}to{opacity:.34}}
+.hero-art .svg-orbit{animation-delay:1.5s}
+.hero-art .future-rings{animation-delay:1.9s}
+.hero-art .future-network{animation-delay:2.4s}
+.hero-art .future-lanes{animation-delay:2.9s}
+.hero-art .svg-clouds{animation-delay:2.7s}
+.hero-art .svg-birds{animation-delay:3.6s}
+.hero-art .holograms{animation-delay:3.9s}
+.hero-art .future-stations{animation-delay:4.3s}
+.hero-art .future-drones{animation-delay:4.8s}
+.hero-art .flying-cars{animation-delay:5.4s}
+.hero-art .future-robots{animation-delay:6s}
+.hero-art .future-pods{animation-delay:6.5s}
+/* Buildings/towers rise from nothing: hold the first keyframe during the
+   delay so they never flash at full height before building starts. */
+.hero-art .build,.hero-art .tower{animation-fill-mode:backwards}
+.hero-art .build-5{animation-delay:1s}
+.hero-art .build-2,.hero-art .build-3{animation-delay:1.9s}
+.hero-art .build-1,.hero-art .build-4{animation-delay:2.8s}
+.hero-art .tower-3{animation-delay:1.4s}
+.hero-art .tower-1{animation-delay:2.3s}
+.hero-art .tower-2{animation-delay:3.2s}
+.hero-art .svg-windows rect{animation-fill-mode:backwards}
+.hero-art .svg-windows rect:nth-child(1),.hero-art .svg-windows rect:nth-child(2),
+.hero-art .svg-windows rect:nth-child(3),.hero-art .svg-windows rect:nth-child(4),
+.hero-art .svg-windows rect:nth-child(5){animation-delay:1.9s}
+.hero-art .svg-windows rect:nth-child(6),.hero-art .svg-windows rect:nth-child(7){animation-delay:2.8s}
+/* Reduced motion / accessibility stop: the whole scene is simply visible. */
+@media (prefers-reduced-motion:reduce){
+  .hero-art .svg-pulse,.hero-art .sky-stars,.hero-art .future-stars,
+  .hero-art .svg-orbit,.hero-art .future-rings,.hero-art .future-network,
+  .hero-art .svg-clouds,.hero-art .svg-birds,.hero-art .future-towers,
+  .hero-art .buildings,.hero-art .svg-windows,
+  .hero-art .scene-ground,.hero-art .future-lanes,.hero-art .holograms,
+  .hero-art .future-stations,.hero-art .future-drones,.hero-art .flying-cars,
+  .hero-art .future-robots,.hero-art .future-pods{
+    animation:none!important;opacity:1!important}
+}
+html.a11y-no-motion .hero-art .svg-pulse,html.a11y-no-motion .hero-art .sky-stars,
+html.a11y-no-motion .hero-art .future-stars,html.a11y-no-motion .hero-art .svg-orbit,
+html.a11y-no-motion .hero-art .future-rings,html.a11y-no-motion .hero-art .future-network,
+html.a11y-no-motion .hero-art .svg-clouds,html.a11y-no-motion .hero-art .svg-birds,
+html.a11y-no-motion .hero-art .future-towers,html.a11y-no-motion .hero-art .buildings,
+html.a11y-no-motion .hero-art .svg-windows,
+html.a11y-no-motion .hero-art .scene-ground,html.a11y-no-motion .hero-art .future-lanes,
+html.a11y-no-motion .hero-art .holograms,html.a11y-no-motion .hero-art .future-stations,
+html.a11y-no-motion .hero-art .future-drones,html.a11y-no-motion .hero-art .flying-cars,
+html.a11y-no-motion .hero-art .future-robots,html.a11y-no-motion .hero-art .future-pods{opacity:1!important}
+
+@media (prefers-reduced-motion:reduce){.hero-art .future-grid{animation:none!important;opacity:.3!important}}
+html.a11y-no-motion .hero-art .future-grid{opacity:.3!important}
