@@ -207,3 +207,149 @@
     }
   }
 })();
+
+/* Accessibility widget: settings + Hebrew page reading (v35) */
+(function () {
+  "use strict";
+  var fab = document.getElementById("a11yFab");
+  var panel = document.getElementById("a11yPanel");
+  if (!fab || !panel) return;
+  var closeBtn = document.getElementById("a11yClose");
+  var fontValue = document.getElementById("a11yFontValue");
+  var status = document.getElementById("a11yStatus");
+  var speakBtn = document.getElementById("a11ySpeak");
+  var stopBtn = document.getElementById("a11yStop");
+  var KEY = "advanced-solutions-a11y-v1";
+  var defaults = { font: 100, contrast: false, grayscale: false, links: false, motion: false, readable: false };
+  var settings = Object.assign({}, defaults);
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    Object.keys(defaults).forEach(function (k) { if (k in saved) settings[k] = saved[k]; });
+  } catch (e) { /* storage optional */ }
+  settings.font = Math.min(150, Math.max(80, Number(settings.font) || 100));
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
+  }
+  function apply() {
+    var root = document.documentElement;
+    root.classList.toggle("a11y-contrast", !!settings.contrast);
+    root.classList.toggle("a11y-grayscale", !!settings.grayscale);
+    root.classList.toggle("a11y-links", !!settings.links);
+    root.classList.toggle("a11y-no-motion", !!settings.motion);
+    root.classList.toggle("a11y-readable", !!settings.readable);
+    ["main", ".footer"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.style.zoom = settings.font === 100 ? "" : String(settings.font / 100);
+    });
+    if (fontValue) fontValue.textContent = settings.font + "%";
+    panel.querySelectorAll(".a11y-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", settings[btn.dataset.a11y] ? "true" : "false");
+    });
+    save();
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    fab.setAttribute("aria-expanded", open ? "true" : "false");
+    fab.setAttribute("aria-label", open ? "סגירת תפריט נגישות" : "פתיחת תפריט נגישות");
+    if (open && closeBtn) closeBtn.focus();
+    if (!open) fab.focus();
+  }
+  fab.addEventListener("click", function () { setOpen(panel.hidden); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) setOpen(false);
+  });
+  document.addEventListener("click", function (e) {
+    if (!panel.hidden && !e.target.closest("#a11yWidget")) {
+      panel.hidden = true;
+      fab.setAttribute("aria-expanded", "false");
+      fab.setAttribute("aria-label", "פתיחת תפריט נגישות");
+    }
+  });
+
+  document.getElementById("a11yFontUp").addEventListener("click", function () {
+    settings.font = Math.min(150, settings.font + 10); apply();
+  });
+  document.getElementById("a11yFontDown").addEventListener("click", function () {
+    settings.font = Math.max(80, settings.font - 10); apply();
+  });
+  panel.querySelectorAll(".a11y-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.dataset.a11y;
+      settings[key] = !settings[key];
+      apply();
+    });
+  });
+  document.getElementById("a11yReset").addEventListener("click", function () {
+    settings = Object.assign({}, defaults);
+    apply();
+    if (status) status.textContent = "הגדרות הנגישות אופסו.";
+  });
+
+  /* Page reading in Hebrew */
+  var speaking = false;
+  function setSpeechState(on, message) {
+    speaking = on;
+    if (stopBtn) stopBtn.disabled = !on;
+    if (speakBtn) speakBtn.disabled = on;
+    if (status && message !== undefined) status.textContent = message;
+  }
+  function pageText() {
+    var parts = [];
+    var seen = {};
+    document.querySelectorAll("main h1, main h2, main h3, main p, main li, footer p").forEach(function (el) {
+      if (el.closest("#a11yWidget")) return;
+      var text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+      if (text.length < 2 || seen[text]) return;
+      seen[text] = true;
+      parts.push(text);
+    });
+    return parts.join(". ");
+  }
+  function chunks(text) {
+    var sentences = text.split(/(?<=[.!?؟])\s+/);
+    var out = [], current = "";
+    sentences.forEach(function (sentence) {
+      if ((current + " " + sentence).length > 190 && current) { out.push(current); current = sentence; }
+      else current = current ? current + " " + sentence : sentence;
+    });
+    if (current) out.push(current);
+    return out;
+  }
+  function stopSpeaking(message) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSpeechState(false, message || "");
+  }
+  if (speakBtn) speakBtn.addEventListener("click", function () {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      if (status) status.textContent = "ההקראה אינה נתמכת בדפדפן זה.";
+      return;
+    }
+    window.speechSynthesis.cancel();
+    var list = chunks(pageText());
+    if (!list.length) { if (status) status.textContent = "לא נמצא טקסט להקראה."; return; }
+    var voices = window.speechSynthesis.getVoices() || [];
+    var hebrewVoice = voices.filter(function (v) { return /^he/i.test(v.lang || ""); })[0] || null;
+    setSpeechState(true, "מקריא את הדף בעברית...");
+    list.forEach(function (text, index) {
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "he-IL";
+      utterance.rate = 0.95;
+      if (hebrewVoice) utterance.voice = hebrewVoice;
+      if (index === list.length - 1) {
+        utterance.onend = function () { if (speaking) setSpeechState(false, "ההקראה הסתיימה."); };
+        utterance.onerror = function () { if (speaking) setSpeechState(false, "ההקראה נעצרה."); };
+      }
+      window.speechSynthesis.speak(utterance);
+    });
+  });
+  if (stopBtn) stopBtn.addEventListener("click", function () { stopSpeaking("ההקראה נעצרה."); });
+  window.addEventListener("pagehide", function () { stopSpeaking(""); });
+  if ("speechSynthesis" in window && window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", function () { /* voices load async */ });
+  }
+
+  apply();
+})();
