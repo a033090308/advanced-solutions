@@ -71,4 +71,59 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
+
+  // Lead form: sends straight to the business email, no mail app opens.
+  var leadForm = document.getElementById("leadForm");
+  if (leadForm) {
+    var statusEl = document.getElementById("formStatus");
+    var submitBtn = document.getElementById("submitBtn");
+    function setStatus(text, kind) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.className = "form-status " + kind;
+      statusEl.hidden = false;
+    }
+    leadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("f-name").value.trim();
+      var phone = document.getElementById("f-phone").value.trim();
+      if (!name || !phone) {
+        setStatus("נא למלא שם מלא וטלפון.", "error");
+        (!name ? document.getElementById("f-name") : document.getElementById("f-phone")).focus();
+        return;
+      }
+      if (phone.replace(/\D/g, "").length < 9) {
+        setStatus("נא לבדוק את מספר הטלפון.", "error");
+        document.getElementById("f-phone").focus();
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "שולח...";
+      statusEl.hidden = true;
+      fetch("https://formsubmit.co/ajax/a033090308@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          "שם מלא": name,
+          "טלפון": phone,
+          "במה אתם מעוניינים": document.getElementById("f-topic").value,
+          "הודעה": document.getElementById("f-msg").value.trim(),
+          "_subject": "פנייה חדשה מהאתר - פתרונות מתקדמים",
+          "_template": "table",
+          "_honey": leadForm.querySelector('[name="_honey"]').value
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("send failed");
+        return res.json().catch(function () { return {}; });
+      }).then(function () {
+        leadForm.reset();
+        setStatus("הפנייה נשלחה. תודה, נחזור אליכם בהקדם.", "success");
+      }).catch(function () {
+        setStatus("השליחה לא הצליחה. אפשר לנסות שוב, או לכתוב לנו ל-a033090308@gmail.com.", "error");
+      }).finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "שליחת פנייה";
+      });
+    });
+  }
 })();

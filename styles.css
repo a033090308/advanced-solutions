@@ -579,3 +579,97 @@ main{padding-top:34px}
 @media (prefers-reduced-motion:reduce){
   .card.in,.card-icon,.device-phone,.device-tablet,.footer-logo,.hero-logo{animation:none!important}
 }
+
+/* ---------- clean professional pass: no emoji, no AI look ---------- */
+body{background:#0b1a30;font-family:-apple-system,"Segoe UI",Arial,"Helvetica Neue",sans-serif}
+.bg{background:#0b1a30}
+.bg-gradient{background:linear-gradient(180deg,#0d2140 0,#0b1a30 420px,#0b1a30 100%);animation:none}
+.bg-grid,.orb,.beam,.particle,.aurora,.scanline{display:none!important}
+.hero::before,.hero::after{display:none}
+.hero-art{border-bottom:1px solid rgba(255,255,255,.14);box-shadow:none;border-radius:0 0 18px 18px}
+.hero-art::after{display:none}
+.hero-art svg{filter:saturate(.72) brightness(.92)}
+.svg-pulse,.svg-orbit{animation:none}
+.hero-logo{border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 26px rgba(0,0,0,.4);animation:none;border-radius:18px}
+h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;animation:none;filter:none;font-weight:800}
+h1 .accent{color:#8ec9ff}
+.tagline{text-shadow:none;color:#c7d8ec}
+.word-rotator{color:#8ec9ff;font-weight:700}
+.marquee{display:none}
+.btn.btn-small{background:#2563eb;border:1px solid #2563eb;color:#fff;border-radius:10px;box-shadow:none}
+.btn.btn-small:hover{background:#1d4ed8;transform:none;box-shadow:none}
+.btn::after{display:none}
+.card,.devices,.why{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;box-shadow:none;backdrop-filter:none}
+.card::before,.card::after,.devices::before,.devices::after,.why::before,.why::after,.footer::before{display:none}
+.card.in,.card-icon,.device-phone,.device-tablet,.footer-logo{animation:none}
+.card:hover{border-color:rgba(255,255,255,.28);box-shadow:none}
+.card-icon{width:58px;height:58px;background:rgba(37,99,235,.16);border:1px solid rgba(142,201,255,.35);color:#8ec9ff}
+.card-icon svg{width:30px;height:30px;display:block}
+.card h2,.devices h2,.why h2{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;filter:none}
+.section-head h2{color:#fff}
+.device{filter:none}
+.device figcaption{color:#dbeafe;font-weight:700}
+.ui-scan{display:none}
+.ui-line{stroke-dashoffset:0;animation:none}
+.ui-dot{animation:none}
+.why li{position:relative;padding-inline-start:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.why li::before{content:"";position:absolute;inset-inline-start:2px;top:1.05em;width:7px;height:7px;border-radius:50%;background:#5ea8f7}
+.reveal{transition:opacity .55s ease,transform .55s ease}
+.reveal.from-right,.reveal.from-left,.reveal.from-bottom{transform:translateY(18px)}
+.enter-down,.enter-right,.enter-left,.enter-up{animation-duration:.6s}
+@keyframes enterRight{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes enterLeft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.footer{background:#081426;border-top:1px solid rgba(255,255,255,.12);animation:none}
+.footer-logo{border:1px solid rgba(255,255,255,.22);box-shadow:none;border-radius:16px}
+.credit{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;animation:none;filter:none;font-weight:700}
+.footer-mail a{color:#bcd7f5}
+
+/* ---------- contact form: the designed centerpiece ---------- */
+.contact{background:#f6f9fc;color:#12263f;border:1px solid #dbe6f2;border-radius:20px;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);padding:38px 30px 30px;margin-top:30px;text-align:center}
+.contact::before,.contact::after{display:none}
+.contact-label{font-size:.92rem;font-weight:700;letter-spacing:.4px;color:#2563eb;margin-bottom:6px}
+.contact h2{background:none;-webkit-background-clip:initial;background-clip:initial;color:#0d2140;
+  filter:none;font-size:clamp(1.65rem,6vw,2.2rem);line-height:1.3;margin-bottom:8px}
+.contact-intro{color:#46586e;max-width:46ch;margin:0 auto}
+.contact-steps{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 4px;padding:0}
+.contact-steps li{display:inline-flex;align-items:center;gap:8px;background:#eaf1f9;color:#1c3a5e;
+  border:1px solid #d3e1f0;border-radius:999px;padding:7px 14px 7px 16px;font-size:.95rem;font-weight:600}
+.contact-steps li span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:#2563eb;color:#fff;font-size:.82rem;font-weight:700;flex:0 0 auto}
+.form-shell{max-width:560px;margin:22px auto 0;background:#fff;border:1px solid #dbe6f2;
+  border-radius:16px;box-shadow:0 8px 28px rgba(13,33,64,.10);padding:28px 26px 22px;text-align:start}
+.lead-form{display:grid;gap:18px}
+.field{display:grid;gap:7px}
+.field label{font-weight:700;color:#16324f;font-size:1rem}
+.field .req{color:#c62828}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1.05rem;color:#12263f;
+  background:#fbfdff;border:1.5px solid #c4d4e6;border-radius:10px;padding:13px 14px;min-height:52px;
+  transition:border-color .2s ease,box-shadow .2s ease;appearance:none}
+.field textarea{min-height:110px;resize:vertical;line-height:1.55}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2346586e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 14px center;padding-inline-end:14px;padding-inline-start:38px}
+.field input::placeholder,.field textarea::placeholder{color:#8aa0b8}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.18);background:#fff}
+.honeypot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.submit-btn{width:100%;min-height:56px;border:0;border-radius:10px;background:#2563eb;color:#fff;
+  font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer;transition:background .2s ease}
+.submit-btn:hover{background:#1d4ed8}
+.submit-btn:active{background:#1e40af}
+.submit-btn:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.submit-btn[disabled]{background:#7ea6e8;cursor:wait}
+.form-status{border-radius:10px;padding:13px 16px;font-weight:700;text-align:center;line-height:1.5}
+.form-status.success{background:#e7f6ec;color:#145c2e;border:1px solid #a9dcbc}
+.form-status.error{background:#fdecec;color:#8c1d1d;border:1px solid #f3b8b8}
+.form-note{color:#68798e;font-size:.92rem;text-align:center}
+.contact .direct-mail{color:#46586e;margin-top:20px}
+.contact .direct-mail a{color:#1d4ed8;font-weight:700}
+@media (max-width:640px){
+  .contact{padding:30px 16px 24px;border-radius:18px}
+  .form-shell{padding:22px 16px 18px;border-radius:14px}
+  .contact-steps{gap:6px}
+  .contact-steps li{font-size:.9rem;padding:6px 12px 6px 14px}
+  .field input,.field select,.field textarea{font-size:1.05rem;padding:13px 12px}
+}
