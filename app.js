@@ -154,18 +154,18 @@
       var name = document.getElementById("f-name").value.trim();
       var phone = document.getElementById("f-phone").value.trim();
       if (!name || !phone) {
-        setStatus("נא למלא שם מלא וטלפון.", "error");
+        setStatus("יש למלא שם מלא ומספר טלפון.", "error");
         (!name ? document.getElementById("f-name") : document.getElementById("f-phone")).focus();
         return;
       }
       if (phone.replace(/\D/g, "").length < 9) {
-        setStatus("נא לבדוק את מספר הטלפון.", "error");
+        setStatus("מספר הטלפון אינו תקין. יש לבדוק ולנסות שוב.", "error");
         document.getElementById("f-phone").focus();
         return;
       }
       submitBtn.disabled = true;
       var submitLabel = submitBtn.innerHTML;
-      submitBtn.textContent = "שולח...";
+      submitBtn.textContent = "שולח את הפנייה...";
       statusEl.hidden = true;
       fetch("https://formsubmit.co/ajax/a033090308@gmail.com", {
         method: "POST",
@@ -191,7 +191,7 @@
           thanksCard.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }).catch(function () {
-        setStatus("השליחה לא הצליחה. אפשר לנסות שוב, או לכתוב לנו ל-a033090308@gmail.com.", "error");
+        setStatus("השליחה לא הצליחה. ניתן לנסות שוב, או לפנות אלינו בדוא״ל: a033090308@gmail.com.", "error");
       }).finally(function () {
         submitBtn.disabled = false;
         submitBtn.innerHTML = submitLabel;
@@ -285,7 +285,7 @@
   document.getElementById("a11yReset").addEventListener("click", function () {
     settings = Object.assign({}, defaults);
     apply();
-    if (status) status.textContent = "הגדרות הנגישות אופסו.";
+    if (status) status.textContent = "הגדרות הנגישות אופסו לברירת המחדל.";
   });
 
   /* Page reading in Hebrew */
@@ -332,7 +332,7 @@
     if (!list.length) { if (status) status.textContent = "לא נמצא טקסט להקראה."; return; }
     var voices = window.speechSynthesis.getVoices() || [];
     var hebrewVoice = voices.filter(function (v) { return /^he/i.test(v.lang || ""); })[0] || null;
-    setSpeechState(true, "מקריא את הדף בעברית...");
+    setSpeechState(true, "מקריא את הדף בעברית.");
     list.forEach(function (text, index) {
       var utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "he-IL";
