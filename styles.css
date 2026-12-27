@@ -1081,3 +1081,38 @@ html,body,main{overflow-x:hidden;overflow-x:clip}
   .btn.btn-small::after,.submit-btn::after,.thanks-btn::after{opacity:0}
   .card,.example-card{transition:none}
 }
+
+/* ---------- v28: everything moves, gently and continuously ---------- */
+/* Small mirrored float once revealed; text stays sharp and readable. */
+@keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes gentleFloatMirror{0%,100%{transform:translateY(-4px)}50%{transform:translateY(0)}}
+@keyframes iconSway{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes headingSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes buttonBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.015)}}
+.card.in,.example-card.in{animation:gentleFloat 6s ease-in-out infinite}
+.card.in:nth-child(even),.example-card.in:nth-child(even){animation-name:gentleFloatMirror}
+.card-icon,.example-icon{animation:iconSway 4.5s ease-in-out infinite}
+.example-card:nth-child(even) .example-icon,.card:nth-child(even) .card-icon{animation-direction:reverse}
+.section-head.in,.why h2,.devices h2,.contact h2{animation:headingSway 7s ease-in-out infinite}
+.why li.in{animation:gentleFloat 6.5s ease-in-out infinite}
+.why li.in:nth-child(even){animation-name:gentleFloatMirror}
+.tagline,.word-rotator{animation:headingSway 8s ease-in-out infinite}
+.btn.btn-small{animation:buttonBreathe 4.5s ease-in-out infinite}
+.hero-logo{animation:logoGentleFloat 6s ease-in-out infinite}
+.footer-logo-link{animation:gentleFloat 6s ease-in-out infinite}
+.device figcaption{animation:headingSway 6s ease-in-out infinite}
+.credit,.direct-mail.in{animation:headingSway 8s ease-in-out infinite}
+.thanks-icon{animation:iconSway 4s ease-in-out infinite}
+/* Form itself never moves while filling; only a soft breathing glow. */
+@keyframes contactGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 46px rgba(0,0,0,.30)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 46px rgba(0,0,0,.30),0 0 36px rgba(37,99,235,.22)}}
+.contact{animation:contactGlow 9s ease-in-out infinite}
+@media (max-width:640px){
+  @keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes gentleFloatMirror{0%,100%{transform:translateY(-3px)}50%{transform:translateY(0)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .card.in,.example-card.in,.card-icon,.example-icon,.section-head.in,
+  .why h2,.devices h2,.contact h2,.why li.in,.tagline,.word-rotator,
+  .btn.btn-small,.footer-logo-link,.device figcaption,.credit,
+  .direct-mail.in,.thanks-icon,.contact{animation:none!important}
+}
