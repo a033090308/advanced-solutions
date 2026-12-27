@@ -958,3 +958,35 @@ html,body,main{overflow-x:hidden;overflow-x:clip}
     opacity:1!important;transform:none!important;transition:none!important}
   .card.in:hover,.example-card.in:hover,.submit-btn.reveal.in:hover{transform:none}
 }
+
+/* Slow glow sweeping side to side across the hero title letters. */
+.hero h1.hero-title{position:relative}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1.hero-title::after{
+    content:attr(data-text);
+    position:absolute;inset:0;
+    pointer-events:none;
+    text-align:center;
+    background:linear-gradient(105deg,
+      transparent 40%,
+      rgba(165,225,255,0) 45%,
+      rgba(255,255,255,.95) 50%,
+      rgba(140,220,255,.8) 54%,
+      transparent 60%);
+    background-size:260% 100%;
+    background-position:125% 0;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 7px rgba(140,220,255,.4));
+    animation:titleGlowSweep 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes titleGlowSweep{
+  0%,18%{background-position:125% 0}
+  82%,100%{background-position:-25% 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1.hero-title::after{animation:none!important;opacity:0}
+}
