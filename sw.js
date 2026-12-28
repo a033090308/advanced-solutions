@@ -1,5 +1,5 @@
-/* פתרונות מתקדמים — service worker (v48) */
-const CACHE = "advanced-solutions-v48";
+/* פתרונות מתקדמים — service worker (v49) */
+const CACHE = "advanced-solutions-v49";
 // Precache only what the first paint needs. Icons / light logo are
 // cached on demand instead of downloading ~400KB up front.
 const ASSETS = [
