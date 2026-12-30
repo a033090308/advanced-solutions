@@ -1,4 +1,4 @@
-// פתרונות מתקדמים — PWA install + service worker
+// YMG פתרונות מתקדמים — PWA install + service worker
 (function () {
   "use strict";
 
@@ -20,8 +20,8 @@
     var ua = navigator.userAgent || "";
     var isIOS = /iPhone|iPad|iPod/i.test(ua);
     installHelp.innerHTML = isIOS
-      ? "<strong>באייפון:</strong> לחצו על כפתור השיתוף בתחתית הדפדפן, ואז על \"הוספה למסך הבית\". הסמל של פתרונות מתקדמים יופיע במסך הבית כמו אפליקציה."
-      : "<strong>להתקנה:</strong> פתחו את תפריט הדפדפן (שלוש הנקודות) ובחרו \"התקנת האפליקציה\" או \"הוספה למסך הבית\". הסמל של פתרונות מתקדמים יופיע במסך הבית כמו אפליקציה.";
+      ? "<strong>באייפון:</strong> לחצו על כפתור השיתוף בתחתית הדפדפן, ואז על \"הוספה למסך הבית\". הסמל של YMG פתרונות מתקדמים יופיע במסך הבית כמו אפליקציה."
+      : "<strong>להתקנה:</strong> פתחו את תפריט הדפדפן (שלוש הנקודות) ובחרו \"התקנת האפליקציה\" או \"הוספה למסך הבית\". הסמל של YMG פתרונות מתקדמים יופיע במסך הבית כמו אפליקציה.";
     installHelp.hidden = false;
     installHelp.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -190,7 +190,7 @@
           "טלפון": phone,
           "במה אתם מעוניינים": document.getElementById("f-topic").value,
           "הודעה": document.getElementById("f-msg").value.trim(),
-          "_subject": "פנייה חדשה מהאתר - פתרונות מתקדמים",
+          "_subject": "פנייה חדשה מהאתר - YMG פתרונות מתקדמים",
           "_template": "table",
           "_honey": leadForm.querySelector('[name="_honey"]').value
         })

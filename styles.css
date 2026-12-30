@@ -427,7 +427,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important}
 .marquee{width:100%!important;max-width:100%}
 @media (max-width:640px){
 .hero{padding-inline:16px}
-.hero h1{font-size:clamp(2rem,10.2vw,2.9rem);line-height:1.15;letter-spacing:0}
+.hero h1{font-size:clamp(1.8rem,8.6vw,2.6rem);line-height:1.15;letter-spacing:0}
 .hero .tagline{font-size:clamp(.98rem,4.5vw,1.18rem);line-height:1.5;padding-inline:6px}
 .word-rotator{font-size:clamp(1.35rem,7vw,1.9rem)}
 .reveal.from-right,.reveal.from-left{transform:translateY(36px)}
@@ -437,7 +437,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important}
 }
 @media (max-width:360px){
 .hero{padding-inline:14px}
-.hero h1{font-size:1.95rem}
+.hero h1{font-size:1.7rem}
 .hero .tagline{font-size:.97rem}
 .word-rotator{font-size:1.32rem}
 }
