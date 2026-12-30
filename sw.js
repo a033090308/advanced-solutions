@@ -1,12 +1,12 @@
-/* YMG פתרונות מתקדמים — service worker (v54) */
-const CACHE = "advanced-solutions-v54";
+/* YMG פתרונות מתקדמים — service worker (v55) */
+const CACHE = "advanced-solutions-v55";
 // Precache only what the first paint needs. Icons / light logo are
 // cached on demand instead of downloading ~400KB up front.
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=54",
-  "./app.js?v=54",
+  "./styles.css?v=55",
+  "./app.js?v=55",
   "./manifest.webmanifest",
   "./logo-dark.jpg",
   "./favicon.ico"
