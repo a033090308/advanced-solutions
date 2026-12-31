@@ -1,15 +1,15 @@
-/* YMG פתרונות מתקדמים — service worker (v56) */
-const CACHE = "advanced-solutions-v56";
+/* YMG פתרונות מתקדמים — service worker (v57) */
+const CACHE = "advanced-solutions-v57";
 // Precache only what the first paint needs. Icons / light logo are
 // cached on demand instead of downloading ~400KB up front.
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=56",
-  "./app.js?v=56",
+  "./styles.css?v=57",
+  "./app.js?v=57",
   "./manifest.webmanifest",
-  "./logo-dark.jpg?v=56",
-  "./favicon.ico?v=56"
+  "./logo-dark.jpg?v=57",
+  "./favicon.ico?v=57"
 ];
 
 self.addEventListener("install", (event) => {
